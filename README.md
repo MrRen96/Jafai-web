@@ -13,7 +13,7 @@ The viewport uses a flex column: the conversation scrolls in the remaining space
 above the bottom composer, without fixed header-height calculations or composer
 overlap. Mobile uses the full viewport with small edge gutters and an overlay
 sidebar. The sidebar keeps square corners; message bubbles use 8px corners,
-the composer 12px, and Send 4px. Charcoal and Sunset Orange remain unchanged.
+the composer 12px, and Send 4px. The surface uses the Astenics palette: deep navy backgrounds, gold accents, muted blue-grey labels, and off-white text. The brand wordmark is shifted to gold to match.
 
 The root manifest and service worker enable PWA installation. The gear above
 the sidebar's local-vault caption opens a compact Settings dialog. Its

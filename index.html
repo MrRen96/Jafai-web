@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#0a1628">
     <title>JAFAI — Just Another Fucking AI</title>
     <link rel="icon" href="jafai-logo.png" type="image/png">
     <link rel="manifest" href="/manifest.json">
@@ -30,18 +30,18 @@
       <nav class="session-list" id="session-list" aria-label="Saved chats"></nav>
       <div class="sidebar-actions" role="group" aria-label="Chat files">
         <button class="sidebar-action" id="import-chat" type="button" aria-label="Import chat"><span aria-hidden="true">+</span> Import</button>
-        <button class="sidebar-action" id="export-chat" type="button" aria-label="Export current chat" disabled><span aria-hidden="true">↑</span> Export</button>
+        <button class="sidebar-action" id="export-chat" type="button" aria-label="Export current chat" disabled><span aria-hidden="true">&#8593;</span> Export</button>
         <input id="import-file" type="file" accept=".txt,text/plain" aria-label="Import a JAFAI text chat" hidden>
       </div>
       <div class="sidebar-footer">
-        <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false">⚙︎</button>
+        <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.9 1.9-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.68v-.09A1.7 1.7 0 0 0 11.2 18.4a1.7 1.7 0 0 0-1.88.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.76 15a1.7 1.7 0 0 0-1.56-1.03H6v-2.68h.2A1.7 1.7 0 0 0 7.76 10.2a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.9-1.9.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.23 5.2V5h2.68v.2a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.9 1.9-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03H21v2.68h-.2A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
         <p class="vault-caption">LOCAL VAULT / THIS BROWSER</p>
       </div>
     </aside>
     <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
       <div class="settings-heading">
         <h2 class="eyebrow" id="settings-title">SETTINGS</h2>
-        <button class="settings-close" id="settings-close" type="button" aria-label="Close settings" autofocus>×</button>
+        <button class="settings-close" id="settings-close" type="button" aria-label="Close settings" autofocus>&times;</button>
       </div>
       <p class="settings-note" id="settings-install-status">Use your browser's install or Add to Home Screen menu if installation is not offered here.</p>
       <button class="install-app" id="install-app" type="button">[ Install App ]</button>
@@ -99,7 +99,7 @@
               </svg>
             </button>
           </form>
-          <div class="image-attachment" id="image-attachment" hidden><img id="image-preview" alt="Selected image"><span id="image-name"></span><button id="remove-image" type="button" aria-label="Remove attached image">×</button></div>
+          <div class="image-attachment" id="image-attachment" hidden><img id="image-preview" alt="Selected image"><span id="image-name"></span><button id="remove-image" type="button" aria-label="Remove attached image">&times;</button></div>
           <p class="image-status" id="image-status" role="status" hidden></p>
           <p class="storage-status" id="storage-status" role="status" hidden></p>
           <div class="composer-footer">
