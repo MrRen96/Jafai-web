@@ -20,6 +20,162 @@ function validImage(data) {
     && /^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data);
 }
 
+function parsePatternProtocol(text) {
+  if (!/\bpattern\s+protocol\b/i.test(String(text || ""))) return null;
+  const match = /\bpattern\s+protocol\b\s*(?:last\s*)?(\d{1,3})?/i.exec(String(text));
+  const count = Number(match?.[1]);
+  return { count: Number.isFinite(count) && count > 0 ? Math.min(100, count) : 10 };
+}
+
+function isPdfRequest(text) {
+  const value = String(text || "").trim();
+  if (!value) return false;
+  if (/^(?:how|what|why|when|where|who|can you explain|explain)\b/i.test(value) && /\bpdf\b/i.test(value)) return false;
+  return /\b(?:(?:make|create|generate|build|produce|write)\s+(?:me\s+)?(?:a\s+)?(?:\w+\s+){0,3}pdf\b|(?:give|send|hand)\s+(?:me\s+)?(?:a\s+|the\s+)?(?:\w+\s+){0,3}pdf\b|(?:i\s+(?:need|want)\s+(?:a\s+)?(?:\w+\s+){0,3}pdf)\b|(?:export|save|turn|convert)\s+(?:this|that|the\s+chat|our\s+conversation|it)\s+(?:to|into|as)\s+(?:a\s+)?pdf\b|(?:save|export)\s+(?:this|that|it|the\s+chat|our\s+conversation)?\s*(?:as|to)\s+(?:a\s+)?pdf\b|pdf\s+version\b|as\s+a\s+pdf\b)/i.test(value);
+}
+
+function pdfTitleFor(text, content = "") {
+  const value = String(text || "");
+  const named = /\b(?:called|named|titled)\s+["“]?(.+?)["”]?(?:[.!?]|$)/i.exec(value);
+  if (named) return named[1].replace(/["“”]/g, "").trim().slice(0, 100) || "Jafai Document";
+  const about = /\bpdf\s+(?:about|on|of)\s+(.+)$/i.exec(value);
+  if (about) return about[1].replace(/[.!?]+$/g, "").trim().slice(0, 100) || "Jafai Document";
+  const heading = /^#{1,2}\s+(.+)$/m.exec(String(content || ""));
+  if (heading) return heading[1].replace(/[*_`]/g, "").trim().slice(0, 100) || "Jafai Document";
+  return "Jafai Document";
+}
+
+function printEscape(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function printMarkdown(markdown) {
+  const lines = String(markdown || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/[\u2013\u2014]/g, ", ")
+    .split("\n");
+  const html = [];
+  let list = null;
+  let inCode = false;
+  const closeList = () => {
+    if (list) {
+      html.push(`</${list}>`);
+      list = null;
+    }
+  };
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (/^```/.test(line.trim())) {
+      closeList();
+      html.push(inCode ? "</code></pre>" : "<pre><code>");
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) {
+      html.push(`${printEscape(raw)}\n`);
+      continue;
+    }
+    if (!line.trim()) {
+      closeList();
+      continue;
+    }
+    const heading = /^(#{1,3})\s+(.+)$/.exec(line);
+    if (heading) {
+      closeList();
+      const level = heading[1].length;
+      html.push(`<h${level}>${printEscape(heading[2].replace(/[*_`]/g, ""))}</h${level}>`);
+      continue;
+    }
+    const bullet = /^\s*[-*]\s+(.+)$/.exec(line);
+    if (bullet) {
+      if (list !== "ul") {
+        closeList();
+        list = "ul";
+        html.push("<ul>");
+      }
+      html.push(`<li>${printEscape(bullet[1])}</li>`);
+      continue;
+    }
+    const numbered = /^\s*\d+[.)]\s+(.+)$/.exec(line);
+    if (numbered) {
+      if (list !== "ol") {
+        closeList();
+        list = "ol";
+        html.push("<ol>");
+      }
+      html.push(`<li>${printEscape(numbered[1])}</li>`);
+      continue;
+    }
+    closeList();
+    if (/^>\s?/.test(line)) {
+      html.push(`<blockquote>${printEscape(line.replace(/^>\s?/, ""))}</blockquote>`);
+    } else if (/^---+$/.test(line.trim())) {
+      html.push("<hr>");
+    } else {
+      html.push(`<p>${printEscape(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>")}</p>`);
+    }
+  }
+  closeList();
+  if (inCode) html.push("</code></pre>");
+  return html.join("\n");
+}
+
+function printDocument(markdown, title = "Jafai Document") {
+  const safeTitle = printEscape(title || "Jafai Document");
+  const body = printMarkdown(markdown);
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>${safeTitle}</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2.2cm 2.4cm; @bottom-left { content: "JAFAI / THE OBSERVER"; font: 8pt "Segoe UI", sans-serif; color: #8A94A3; } @bottom-right { content: "PAGE " counter(page); font: 8pt "Segoe UI", sans-serif; color: #8A94A3; } }
+  @page:first { @bottom-left { content: ""; } @bottom-right { content: ""; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; color: #1A1A1A; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.55; }
+  .cover { min-height: 24cm; page-break-after: always; padding-top: 4.2cm; }
+  .eyebrow { margin: 0 0 7px; color: #B8860B; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .rule { width: 100%; height: 1px; margin: 0 0 24px; background: #B8860B; }
+  h1.title { margin: 0 0 18px; max-width: 15cm; color: #1B2A4A; font-size: 32pt; line-height: 1.15; font-weight: 700; }
+  .subtitle { margin: 0 0 6px; color: #B8860B; font-size: 16pt; font-weight: 600; }
+  .tagline { margin: 0 0 38px; color: #5A6675; font-size: 12.5pt; font-style: italic; }
+  .author { margin: 0; color: #1B2A4A; font-size: 12pt; font-weight: 600; }
+  h1 { margin: 22px 0 8px; color: #1B2A4A; font-size: 24pt; line-height: 1.2; page-break-after: avoid; }
+  h2 { margin: 18px 0 6px; color: #B8860B; font-size: 16pt; line-height: 1.25; page-break-after: avoid; }
+  h3 { margin: 14px 0 4px; color: #1B2A4A; font-size: 12pt; page-break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 10px 18px; padding: 0; }
+  li { margin: 0 0 3px; }
+  blockquote { margin: 10px 0; padding: 10px 12px; background: #F0F4F8; border-left: 4px solid #1B2A4A; color: #1A1A1A; page-break-inside: avoid; }
+  pre { margin: 10px 0; padding: 10px; background: #F9F9F9; border: 1px solid #E5E7EB; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; }
+  code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 9pt; }
+  hr { border: 0; border-top: 1px solid #D9DEE7; margin: 16px 0; }
+  strong { font-weight: 700; }
+  .body { page-break-before: auto; }
+  a { color: #1B2A4A; text-decoration: underline; }
+  @media print { .cover { break-after: page; } }
+</style></head>
+<body><section class="cover"><p class="eyebrow">JAFAI / DOCUMENT</p><div class="rule"></div><h1 class="title">${safeTitle}</h1><p class="subtitle">A Jafai public document</p><p class="tagline">Reasoned in the Jafai one-chat workspace.</p><p class="author">The Observer</p></section><main class="body">${body}</main></body></html>`;
+  const frame = document.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  frame.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;height:1000px;border:0;";
+  frame.srcdoc = html;
+  frame.onload = () => {
+    setTimeout(() => {
+      try {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+      } catch {
+        // The browser may block printing; the draft remains in the chat.
+      }
+      setTimeout(() => frame.remove(), 60000);
+    }, 250);
+  };
+  document.body.append(frame);
+}
+
+
 function clearImage() {
   imageReadVersion++;
   isReadingImage = false;
@@ -740,6 +896,11 @@ async function sendMessage(text, image, editedMessage = null) {
   updateComposer();
   const replyBody = appendMessage("JAFAI", "", assistantMessage.timestamp, assistantMessage);
   const responseTarget = exchangeStart;
+  const pattern = parsePatternProtocol(text);
+  const printMode = pattern ? "pattern" : isPdfRequest(text) ? "pdf" : "";
+  if (pattern) {
+    replyBody.textContent = `Executing Pattern Protocol. Analyzing the last ${pattern.count} messages...`;
+  }
   replyBody.setAttribute("aria-busy", "true");
   if (mobileLayout.matches) {
     input.blur();
@@ -794,7 +955,15 @@ async function sendMessage(text, image, editedMessage = null) {
       updateMessageCopyState();
       scheduleSave();
     });
-    if (currentRequest === request) assistantMessage.status = "complete";
+    if (currentRequest === request) {
+      assistantMessage.status = "complete";
+      if (printMode && assistantMessage.content.trim()) {
+        printDocument(
+          assistantMessage.content,
+          pattern ? "Pattern Verdict" : pdfTitleFor(text, assistantMessage.content),
+        );
+      }
+    }
   } catch (error) {
     if (currentRequest !== request) return;
     const timedOut = error.name === "TimeoutError" || error.name === "AbortError";
