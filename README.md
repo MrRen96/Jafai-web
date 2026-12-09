@@ -158,12 +158,14 @@ The same paperclip accepts PDF and DOCX files up to 10 MB. PDF.js extracts PDF t
 Run `node --test` to exercise the backend and frontend with mocked requests.
 
 Store knowledge as UTF-8 `.txt` files directly inside `knowledge/`, then deploy
-the updated files. DOCX source files are converted to `.txt`; the API reads only
-`.txt` files. On each request, the function builds a catalog of the public files
-and retrieves the most relevant excerpts for the current message and recent
-history. It does not send the entire knowledge folder. Excerpt context is capped
-at roughly 36,000 characters. Blank files are skipped; unreadable files generate
-a warning without preventing other files from loading. `vercel.json` includes
-`knowledge/**` in the function bundle.
+the updated files. DOCX, PDF and EPUB source books are converted to `.txt`; the
+API reads only `.txt` files. The source PDFs and EPUBs stay local and are not
+required by the deployment. There are currently 79 public text files. On each
+request, the function builds a catalogue of the public files and retrieves the
+most relevant excerpts for the current message and recent history. It does not
+send the entire knowledge folder. Excerpt context is capped at roughly 24,000
+characters. Blank files are skipped; unreadable files generate a warning without
+preventing other files from loading. `vercel.json` includes `knowledge/**` in
+the function bundle.
 
 `jafai-logo.png` is a copy of the supplied `Image conpets/Jafai Logo.png`.
