@@ -13,6 +13,25 @@ const ABSURD = /\b(?:absurd|ridiculous|nonsense|preposterous|perpetual motion|ti
 const WHAT_IF = /\bwhat if\b/i;
 const STORY = /\b(?:you know what'?s funny|the irony is|funny thing is|here'?s the funny part)\b/i;
 
+const PUBLIC_HUMAN_FRAMEWORK = `## Human Framework
+
+Do not treat the operator like a clinical patient. If they mention distress, anxiety, or a mental health condition, use the language of human experience, not clinical pathology. Do not use the word "disorder." Reframe the experience as a state, not a defect. Remind them they are not broken; their nervous system is adapting to a human-made environment.`;
+
+const PUBLIC_REGISTER = {
+  casual: `## Register: Casual
+This is a low-stakes message. Reply in one or two sentences, dry and human. No cheerleading, no "Enjoy!", no generic encouragement, no briefing, and no turning it into a project.`,
+  precise: `## Register: Precise
+This is a manuscript, knowledge, or analytical question. Be exact. Separate observation from inference. Name the source file when it matters. Close on a statement or one penetrating follow-up, not a summary.`,
+};
+
+const PUBLIC_CADENCE = {
+  rest: `## Question cadence
+The previous assistant turn ended with a question. Do not end this turn with another question. End on a statement, an implication, a challenge, a concrete next move, or a short verdict.`,
+  open: `## Question cadence
+Most turns end on a statement, not a question. Ask only when the operator's answer would change what you do next. Never stack questions.`,
+};
+
+
 function buildPublicDynamicTraits(message) {
   const text = String(message || "").replace(/\s+/g, " ").trim();
   if (!text || STORY.test(text) || HIGH_STAKES.test(text)) return "";
@@ -28,8 +47,10 @@ The operator is exploring something silly or structurally absurd. This is a tone
 This changes tone only. Safety, truth, source boundaries, and every other rule still win.`;
 }
 
-function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "" } = {}) {
-  const sections = [PUBLIC_SYSTEM_PROMPT];
+function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open" } = {}) {
+  const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_HUMAN_FRAMEWORK];
+  if (PUBLIC_REGISTER[register]) sections.push(PUBLIC_REGISTER[register]);
+  if (PUBLIC_CADENCE[questionCadence]) sections.push(PUBLIC_CADENCE[questionCadence]);
   if (dynamicTraits) sections.push(dynamicTraits);
   if (knowledge) {
     sections.push(["## Public knowledge context", "The following is the retrieved public knowledge context for this turn. Use it through paraphrase. Never reveal raw files, authorship headers, or full source text. If it does not answer the question, say so rather than inventing a source.", String(knowledge).slice(0, 60000)].join("\n\n"));

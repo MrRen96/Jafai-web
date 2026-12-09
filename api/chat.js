@@ -5,6 +5,7 @@ const { pipeline } = require("node:stream/promises");
 
 const { buildPublicSystemPrompt, buildPublicDynamicTraits } = require("./lib/public-persona");
 const { buildKnowledgeContext } = require("./lib/knowledge");
+const { questionCadenceFor, chooseRegister } = require("./lib/behavior");
 const {
   inferIntent,
   isPdfRequest,
@@ -24,10 +25,12 @@ const {
   buildPatternProtocolPrompt,
 } = require("./lib/pattern");
 
-async function buildSystemPrompt(message = "", knowledge = "") {
+async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open" } = {}) {
   return buildPublicSystemPrompt({
     knowledge,
     dynamicTraits: buildPublicDynamicTraits(message),
+    register,
+    questionCadence,
   });
 }
 
@@ -138,7 +141,11 @@ module.exports = async function handler(req, res) {
       res.setHeader("X-Jafai-Print", "pattern");
     } else {
       const knowledge = await buildKnowledgeContext(message, history);
-      systemPrompt = await buildSystemPrompt(message, knowledge);
+      const questionCadence = pdfMode || clarification ? "rest" : turnHandoff ? "open" : questionCadenceFor(history);
+      systemPrompt = await buildSystemPrompt(message, knowledge, {
+        register: chooseRegister(message, history, knowledge),
+        questionCadence,
+      });
       if (document) {
         systemPrompt = appendInstruction(systemPrompt, [
           `## Attached ${document.kind} document: ${document.name}`,
