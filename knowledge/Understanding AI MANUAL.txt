@@ -1,0 +1,3314 @@
+Understanding Artificial Intelligence
+
+A Behavioural Approach to Understanding AI and Human Cognition
+
+Written, created and developed by René Gardiner
+
+© 2026 René Gardiner. All rights reserved.
+
+Contents
+
+Chapter
+
+What it covers
+
+Page
+
+1. Introduction
+
+Purpose of this document and the behavioural approach to understanding AI.
+
+3
+
+2. Foundations of Artificial Intelligence
+
+What AI is and the basic mechanism behind an AI system.
+
+4
+
+3. Input & Information
+
+How AI receives information ↔ How humans receive information.
+
+6
+
+4. Tokens & Language
+
+How AI breaks down language ↔ How humans process language.
+
+8
+
+5. Learning
+
+How AI learns patterns ↔ How humans learn from experience.
+
+14
+
+6. Memory
+
+AI memory and context ↔ Human memory.
+
+19
+
+7. Attention
+
+AI attention mechanisms ↔ Human attention.
+
+24
+
+8. Decision & Prediction
+
+How AI generates responses ↔ Human decision-making and prediction.
+
+29
+
+9. Behaviour & Output
+
+AI-generated behaviour ↔ Human behavioural responses.
+
+35
+
+10. Human-AI Interaction
+
+What happens when both systems begin interacting with and influencing each other.
+
+40
+
+11. Similarities, Differences & Limits
+
+Where the psychological comparisons work, where they don't, and why.
+
+46
+
+12. AI Behavioural Specialist Framework
+
+Applying this knowledge to understanding human-AI behaviour within organisations.
+
+54
+
+1. Introduction
+
+Artificial intelligence is often explained through computer science, mathematics and technical terminology. This document takes a different approach.
+
+Its purpose is to understand how artificial intelligence works by breaking its mechanisms into individual components and cross-referencing them with concepts from human cognition, psychology and behaviour.
+
+The intention is not to suggest that artificial intelligence and the human brain operate in the same way. Instead, similarities and differences will be used as reference points to make complex AI mechanisms easier to understand and explore.
+
+Each topic will examine two perspectives:
+
+Artificial Intelligence.What the mechanism is and how it functions within an AI system.
+
+Human Cognition & Behaviour.Whether a comparable concept exists within human cognition or behaviour, how it functions, and where the comparison begins to break down.
+
+Topics will be explored progressively, beginning with fundamental concepts and moving deeper as understanding develops.
+
+The overall objective is to build a practical understanding of both sides of human-AI interaction, providing foundational knowledge for the development of an AI Behavioural Specialist framework.
+
+Learning Method: Reverse-engineering through curiosity.
+
+2. Foundations of Artificial Intelligence
+
+What is Artificial Intelligence?
+
+Artificial Intelligence (AI) is a broad term for computer systems designed to perform tasks that normally require aspects of human intelligence, such as understanding language, recognising patterns, making predictions, solving problems and generating responses.
+
+AI does not perform these tasks in the same way a human brain does. Instead, modern AI primarily relies on mathematics, data and computational processes.
+
+At its simplest:
+
+Information enters → the AI processes it → information comes out.
+
+For example:
+
+Input: “What colour is grass?” → AI processing → Output: “Green.”
+
+The interesting part is what happens inside that middle section.
+
+The Basic Mechanism
+
+A modern language AI can be simplified into several stages:
+
+Human language → Tokens → Numerical representations → Neural network processing →Prediction → Tokens → Human language
+
+This means an AI language model does not directly process words in the same way we consciously experience language.
+
+Text is first converted into a numerical form the system can mathematically process.
+
+The neural network then uses patterns learned during training to calculate what information should come next.
+
+The Human Cross-Reference 🧠
+
+At a very broad level, humans also follow something resembling:
+
+Information received → internal processing → behavioural response
+
+For example:
+
+Someone says your name → Your brain processes the sound and meaning →You turn toward them
+
+This gives us our first useful comparison:
+
+AI: Input → Processing → OutputHuman: Stimulus → Cognitive Processing → Response
+
+These systems are not equivalent, but the comparison gives us a reference point for exploring their mechanisms individually.
+
+Key Foundation
+
+For the purposes of this document, we can begin with one simple principle:
+
+AI receives information, mathematically processes that information using learned patterns, and produces an output.
+
+3. Input & Information
+
+What is Input?
+
+Before an AI system can process anything, it first needs to receive information.
+
+This information is called input.
+
+Input can take many forms depending on the AI system, including:
+
+Text
+
+Images
+
+Audio
+
+Video
+
+Numerical data
+
+Information from tools or sensors
+
+For a language model, a simple input might be:
+
+“What colour is grass?”
+
+The written sentence is the information being provided to the AI.
+
+How Does AI Receive Information?
+
+Computers cannot directly understand information through human experience.
+
+Instead, incoming information must be converted into a form the computer can process numerically.
+
+For example:
+
+Human text → Input received by the system → Converted into numerical representations →Processed by the neural network
+
+The exact conversion depends on the type of information.
+
+Text, images and audio all require different methods of converting the original information into numbers.
+
+We will examine those mechanisms individually later.
+
+Think of It This Way
+
+Think of AI input like a chef receiving raw ingredients. The chef cannot cook the words 'carrot' and 'onion'; they need the physical vegetables.
+
+The Human Cross-Reference 🧠
+
+Humans also require information to enter the system before it can be processed.
+
+Our primary inputs come through our sensory systems:
+
+Vision → Eyes
+
+Sound → Ears
+
+Touch → Skin
+
+Smell → Nose
+
+Taste → Tongue
+
+These sensory systems detect information from the environment and convert it into signals the nervous system can process.
+
+For example:
+
+Someone says your name → Sound waves reach your ears →The auditory system converts the sound into neural signals → The brain processes those signals
+
+AI ↔ Human Comparison
+
+At a simplified level:
+
+Artificial Intelligence
+
+Human
+
+• External information
+
+• Input system
+
+• Numerical representation
+
+• AI processing
+
+• Environmental information
+
+• Sensory system
+
+• Neural signals
+
+• Brain processing
+
+The mechanisms are physically very different, but both systems require information to be converted into an internally usable form before further processing can occur.
+
+Key Foundation
+
+Input is information entering a system. Before either an AI or a human can process that information, it must be converted into a form that the system can work with.
+
+4. Tokens & Language
+
+How AI Breaks Down Language ↔ How Humans Process Language
+
+What is a Token?
+
+Humans communicate using language, but an AI language model cannot directly process written words as meaning.
+
+Before language can enter the neural network, the text is broken into smaller pieces called tokens.
+
+A token can represent:
+
+A whole word
+
+Part of a word
+
+Punctuation
+
+A symbol
+
+Sometimes even a single character
+
+For example, a sentence such as:
+
+“Understanding AI is fascinating.”
+
+might be broken into something resembling:
+
+“Understanding” | “ AI” | “ is” | “ fascinating” | “.”
+
+The exact tokens depend on the model's tokenizer.
+
+What is a Tokenizer?
+
+A tokenizer is the mechanism responsible for converting text into tokens that the AI can work with.
+
+Each token is associated with a numerical identifier called a token ID.
+
+Conceptually:
+
+“Hello” → Tokenizer → Token → Token ID
+
+The token ID itself does not contain the meaning of “Hello.” It is essentially an identifier that allows the system to locate and process that token.
+
+From there, the token ID is used to obtain a richer numerical representation that can enter the neural network.
+
+So the pathway becomes:
+
+Human language → Tokens → Token IDs → Numerical representations → Neural network
+
+The Layer Underneath: How Does Text Become Numerical?
+
+Before we can understand how tokens are created, there is an important layer underneath tokenization:
+
+Computers already represent written text using numbers.
+
+A computer does not physically store the letter A as the human concept of the letter A.
+
+Character-encoding standards such as Unicode assign characters numerical values.
+
+For example:
+
+Character: A → Unicode code point: 65 → Binary representation: 01000001
+
+Therefore, even before an AI tokenizer processes language, the computer already has a numerical representation of the characters making up that language.
+
+This gives us another layer:
+
+Human symbol → Character encoding → Numerical data → Tokenizer
+
+This is important because a tokenizer is not magically turning abstract human language into numbers from nothing.
+
+It is operating on text that the computer already represents digitally.
+
+How Are Tokens Created?
+
+Before a tokenizer can break sentences into tokens, it needs a vocabulary.
+
+That vocabulary can be created by training a tokenizer on a large collection of text.
+
+At a simplified level, some common tokenization methods begin with very small units and identify combinations that repeatedly appear in the training data.
+
+Imagine the word:
+
+hello
+
+Initially, it could be represented using smaller pieces:
+
+h | e | l | l | o
+
+Across a huge amount of text, the tokenizer-training algorithm can identify combinations that occur frequently or are useful.
+
+For example:
+
+h + e → he
+
+l + l → ll
+
+Other combinations may gradually become larger reusable units.
+
+Eventually, the vocabulary might contain tokens such as:
+
+hello
+
+ing
+
+the
+
+un
+
+able
+
+?
+
+.
+
+The important principle is:
+
+Tokens are generally created from patterns found within training text rather than somebody manually writing every possible token.
+
+Different tokenizer algorithms determine these units differently, so not every tokenizer will produce the same vocabulary.
+
+Why Break Language Into Tokens?
+
+Language contains an enormous number of possible words, names, spellings and combinations.
+
+Creating a unique entry for every possible word would be impractical.
+
+Tokenization allows AI to represent unfamiliar or complex words using smaller reusable pieces.
+
+For example, a hypothetical tokenizer might break:
+
+“unbelievable”
+
+into:
+
+“un” | “believ” | “able”
+
+Even if the complete word were not stored as a single token, the system could still represent it using pieces already contained within its vocabulary.
+
+This gives the system reusable building blocks of text.
+
+Think of It This Way
+
+Think of tokenization like a LEGO set. If the AI doesn't have a pre-built piece for a complex word, it builds it out of smaller, recognizable blocks.
+
+How Does a Token Receive a Token ID?
+
+Once the tokenizer has a vocabulary, each token needs a unique identifier.
+
+Imagine a vocabulary containing thousands of tokens.
+
+Each entry is assigned a number.
+
+For example:
+
+Token
+
+Token ID
+
+!
+
+0
+
+Hello
+
+15496
+
+world
+
+6894
+
+These numbers are examples only. Real token IDs depend entirely on the tokenizer being used.
+
+The important part is that:
+
+15496 is not mathematically calculated from the meaning of “Hello.”
+
+Instead, it functions as an identifier within that tokenizer's vocabulary.
+
+Conceptually, imagine a giant lookup table:
+
+0 → !
+
+1 → "
+
+2 → #
+
+...
+
+15496 → Hello
+
+Therefore:
+
+“Hello” → vocabulary lookup → token ID 15496
+
+The number 15496 does not mean:
+
+“Greeting”
+
+It essentially means:
+
+“This is vocabulary entry 15496.”
+
+Putting the Entire Mechanism Together
+
+We can now see several layers that were previously hidden inside the simple phrase “text becomes tokens.”
+
+Human writes:Hello →
+
+Computer character encodingThe characters already have numerical representations. →
+
+Tokenizer examines the text →
+
+Tokenizer matches the text against its vocabulary →
+
+Token identified:Hello →
+
+Token ID retrieved:Example: 15496 →
+
+Token ID is converted into a richer numerical representation →
+
+Neural network processes that representation
+
+This distinction is important:
+
+Character numbers are not token IDs.
+
+Unicode might numerically represent the individual characters making up Hello, while the tokenizer can treat the entire sequence Hello as one token with its own completely separate ID.
+
+The Human Cross-Reference 🧠
+
+Humans also break language into meaningful components, although the biological mechanism is very different.
+
+When reading:
+
+“The dog is running.”
+
+we do not simply experience the sentence as one indivisible block.
+
+Our language systems recognise structures such as:
+
+Letters → Word forms → Words → Relationships → Meaning
+
+Humans can also recognise meaningful components within words.
+
+For example:
+
+“unhelpful”
+
+can be understood through:
+
+“un” + “help” + “ful”
+
+Psychology and linguistics refer to meaningful language components like these as morphemes.
+
+However, a morpheme and an AI token are not the same thing.
+
+A morpheme is defined by its role in human language and meaning.
+
+An AI token is a computational unit created for representing text efficiently.
+
+AI ↔ Human Comparison
+
+Artificial Intelligence
+
+Human
+
+• Written language
+
+• Digital character representation
+
+• Tokenizer
+
+• Tokens
+
+• Token IDs
+
+• Numerical representations
+
+• Neural network processing
+
+• Written/spoken language
+
+• Sensory systems
+
+• Recognition of linguistic information
+
+• Words and linguistic components
+
+• Meaning and context
+
+• Language processing
+
+The mechanisms are very different.
+
+However, both systems face a similar fundamental problem:
+
+Language must somehow be converted into internally usable information that can be processed and related to other information.
+
+Think of it this way
+
+Biology has a fundamental physical building layer → cells
+
+Computing has a fundamental informational building layer → bits (0 and 1)
+
+They're not equivalent objects, but they're occupying a similar position in concept: something more complex gets built from simpler foundations.
+
+Key Foundation
+
+Tokens are computational building blocks through which language models receive and produce language.
+
+The tokenizer provides the bridge between written language and the vocabulary understood by the model.
+
+We can now expand our original pathway:
+
+Human Language → Digital Character Encoding → Tokenizer → Tokens → Token IDs →Numerical Representations → Neural Network
+
+The important distinction is:
+
+Characters already have numerical representations because they exist inside a computer.
+
+Tokens are created by building a vocabulary from text patterns.
+
+Token IDs are numerical labels assigned to entries within that vocabulary.
+
+5. Learning
+
+How AI Learns Patterns ↔ How Humans Learn From Experience
+
+What Does “Learning” Mean for AI?
+
+When we say an AI learns, we do not mean that it learns through conscious experience like a human.
+
+For modern neural networks, learning means that the system changes its internal numerical parameters based on patterns found in training data.
+
+Those parameters are called weights.
+
+Very simply:
+
+Data → Prediction → Error measured → Weights adjusted → Better prediction
+
+This process happens repeatedly during training.
+
+A Simple Example
+
+Imagine we are training an AI to recognise whether an image contains a cat or dog.
+
+The AI receives an image:
+
+🐱 Cat image → The network processes the numerical information representing the image. →AI prediction: 30% Cat | 70% Dog → But the training data tells it: Correct answer: Cat
+
+The system therefore has an error between what it predicted and what the correct answer was.
+
+Training mathematics calculates how the model's weights should change to reduce that error. →
+
+Weights adjusted →
+
+The AI encounters more examples. →
+
+Eventually its predictions might become:95% Cat | 5% Dog
+
+The AI has not been explicitly programmed with a rule saying:
+
+“Cats have these exact characteristics.”
+
+Instead, patterns useful for distinguishing cats from dogs become encoded across the network through repeated weight adjustments.
+
+What Are Weights?
+
+Weights are numerical values inside a neural network that influence how information is processed.
+
+We have already physically encountered these in our GGUF experiment.
+
+For example, we found numerical values inside:
+
+output_norm.weight
+
+Those numbers are part of the model's learned parameters.
+
+However, an individual weight usually should not be interpreted as:
+
+Weight 92837 = knowledge about cats.
+
+Knowledge and patterns are generally distributed across many interacting parameters.
+
+So:
+
+Training data → Learning process → Weight changes → Learned model
+
+Once training is complete, those learned weights can be stored inside model files such as the GGUF file we inspected earlier.
+
+Think of It This Way
+
+Think of weights like the volume knobs on a mixing board. Training is the process of turning the right knobs up and the wrong ones down until the music sounds right.
+
+How Does the AI Know It Was Wrong?
+
+During training, the system needs some way of measuring the difference between:
+
+What it predicted
+
+and
+
+What the training process expected
+
+This measurement is called the loss.
+
+Think of loss as a numerical measurement of:
+
+“How wrong was the prediction?”
+
+Higher error → Higher loss
+
+Better prediction → Lower loss
+
+The training process attempts to reduce this loss.
+
+How Does It Change the Weights?
+
+This is where another important mechanism appears.
+
+The system uses mathematics to determine which weights contributed to the error and how they should be adjusted.
+
+One major mechanism used to calculate this is called:
+
+Backpropagation
+
+Conceptually:
+
+Prediction → Compare prediction with expected result → Calculate loss →Work backward through the neural network →Calculate how different weights contributed to the error → Adjust weights → Try again
+
+This happens repeatedly across enormous amounts of training data.
+
+We do not need to open the mathematics of backpropagation yet.
+
+For now, the important concept is:
+
+AI learning involves changing internal numerical parameters in ways that reduce prediction error.
+
+Pattern Learning
+
+Consider language.
+
+During training, a language model may repeatedly encounter patterns such as:
+
+“The dog chased the…”
+
+Possible continuation:
+
+ball
+
+Across enormous quantities of text, the model encounters relationships between words, concepts and contexts.
+
+It gradually learns statistical patterns about which information tends to relate to other information.
+
+Therefore, rather than storing a giant list of predetermined responses:
+
+Question 1 → Answer 1Question 2 → Answer 2
+
+the network learns patterns that allow it to generate responses to new inputs.
+
+The Human Cross-Reference 🧠
+
+Humans also change through experience.
+
+Imagine a child touches something extremely hot.
+
+Hot object → Touch → Pain → Brain processes the experience → Behaviour changes
+
+Next time the child encounters something associated with that experience, they may hesitate before touching it.
+
+In psychology, learning can broadly be understood as a relatively lasting change in knowledge or behaviour resulting from experience.
+
+Human learning can involve many mechanisms, including:
+
+Association
+
+Reinforcement
+
+Observation
+
+Practice
+
+Memory
+
+Feedback
+
+The biological mechanisms supporting these processes include changes within neural connections, often discussed through concepts such as synaptic plasticity.
+
+AI ↔ Human Comparison
+
+Artificial Intelligence
+
+Human
+
+• Training data
+
+• Prediction
+
+• Feedback/Error
+
+• Weight adjustment
+
+• Changed future processing
+
+• Experience
+
+• Perception/Behaviour
+
+• Outcome/Feedback
+
+• Learning and biological change
+
+• Changed future behaviour
+
+The physical mechanisms are very different.
+
+However, both systems demonstrate the same broad principle:
+
+Past information can change how future information is processed.
+
+Think of It This Way
+
+This gives us another useful conceptual bridge:
+
+AI weights ↔ Strength of learned internal relationships
+
+Human neural connections ↔ Strength and organisation of learned biological relationships
+
+They are not the same mechanism.
+
+But both give us a way of understanding how previous experience can alter future processing.
+
+In our conceptual hierarchy:
+
+AI: Experience changes numbers.
+
+Human: Experience changes biology.
+
+And those changes influence what happens next time.
+
+Key Foundation
+
+AI does not simply contain information that programmers manually placed inside it.
+
+During training, the neural network is exposed to data and repeatedly makes predictions.
+
+Errors are measured, and the network's internal weights are adjusted.
+
+Over enormous numbers of repetitions, those adjustments allow patterns within the training data to become encoded throughout the neural network.
+
+At its simplest:
+
+Data → Prediction → Error → Adjustment → Repeat
+
+For humans:
+
+Experience → Response → Outcome → Learning → Future behaviour
+
+Different machinery.
+
+6. Memory
+
+How AI Retains Information ↔ How Humans Remember
+
+What Does “Memory” Mean for AI?
+
+The word memory can be confusing in AI because several very different mechanisms can all appear to the user as remembering.
+
+For a language model, we need to separate three things:
+
+1. Learned information stored in the model's weights2. Information currently available inside its context3. Information stored externally and retrieved later
+
+These mechanisms work differently.
+
+1. Learned Information: Model Weights
+
+In the previous section, we learned that training changes the model's weights.
+
+Those learned weights remain after training.
+
+This means patterns learned from training are encoded throughout the neural network.
+
+Conceptually:
+
+Training data → Learning → Weight changes → Trained model
+
+When we downloaded the GGUF model and inspected its tensors, we were looking at numerical parameters produced through this learning process.
+
+This could loosely be considered the model's long-term learned knowledge.
+
+However, the model does not normally retrieve a stored sentence from a specific weight.
+
+The information is distributed across many interacting parameters.
+
+2. Context: Working Information
+
+When you have a conversation with an AI, the model needs access to what has already been said.
+
+That information can be placed inside the model's context window.
+
+For example:
+
+Renzo: “My dog is called Bob.”
+
+Later:
+
+Renzo: “What is my dog's name?”
+
+If the earlier information remains available in the context:
+
+AI: “Bob.”
+
+The model appears to remember.
+
+But something important is happening:
+
+The model may not have permanently learned that information.
+
+Instead, “My dog is called Bob” is still information available to the model while generating its response.
+
+Conceptually:
+
+Previous conversation → Context window → Model processes current + previous information →Response
+
+This is much closer to temporary working information than permanent learning.
+
+What is a Context Window?
+
+The context window is the amount of information a language model can consider during a particular interaction.
+
+Because language models operate using tokens, context is commonly measured in tokens.
+
+This connects directly back to Section 4.
+
+Conversation → Tokens → Context window → Neural network processing
+
+A larger context window allows more information to potentially remain available during processing.
+
+But:
+
+Being inside the context is not the same as being permanently stored inside the model's weights.
+
+That distinction is extremely important.
+
+3. External Memory
+
+AI applications can also use information stored outside the neural network itself.
+
+For example:
+
+Database
+
+Saved user information
+
+Documents
+
+Conversation summaries
+
+Vector databases
+
+Files
+
+The AI system can retrieve relevant information from these sources and place it back into the model's context.
+
+Conceptually:
+
+Information stored externally → Information retrieved → Added to context → Model processes it →Response
+
+The language model itself did not necessarily remember the information internally.
+
+The surrounding AI system retrieved it for the model.
+
+A Simple Example
+
+Imagine you tell an AI:
+
+“My favourite dinosaur is a velociraptor.”
+
+There are three very different ways this information could affect future behaviour.
+
+Context
+
+The sentence remains inside the current conversation.
+
+The model can still access it.
+
+External Memory
+
+The AI application stores the preference somewhere and retrieves it during a future conversation.
+
+Model Weights
+
+The neural network itself would need to undergo some form of training or weight modification for that information to become encoded within its learned parameters.
+
+These can all produce behaviour that looks like:
+
+“The AI remembered.”
+
+But underneath, completely different machinery may be responsible.
+
+The Human Cross-Reference 🧠
+
+Humans also have multiple forms of memory rather than one single storage mechanism.
+
+At a simplified level:
+
+Working Memory
+
+Information temporarily available for immediate thinking and processing.
+
+For example, remembering a phone number long enough to type it.
+
+Long-Term Memory
+
+Information retained across longer periods, including knowledge, experiences and learned skills.
+
+External Memory
+
+Humans also store information outside themselves.
+
+For example:
+
+Notebook
+
+Calendar
+
+Phone
+
+Photographs
+
+Computer files
+
+We then retrieve that information when needed.
+
+AI ↔ Human Comparison
+
+Artificial Intelligence
+
+Human
+
+• Context window ↔ Temporary information available for processing
+
+• Working memory ↔ Temporary information available for cognition
+
+• Model weights ↔ Patterns retained through training
+
+• Long-term memory ↔ Knowledge and experience retained biologically
+
+• External storage ↔ Information stored outside the model and retrieved when needed
+
+• External memory aids ↔ Notes, phones, calendars, documents and other stored information
+
+These are useful conceptual comparisons.
+
+They are not biological equivalents.
+
+Think of It This Way
+
+Imagine both systems sitting at a desk.
+
+Human 🧠
+
+Working memory:“What am I thinking about right now?”
+
+Long-term memory:“What have I learned throughout my life?”
+
+Notebook:“What information did I store somewhere so I could retrieve it later?”
+
+AI 🤖
+
+Context:“What information is available to process right now?”
+
+Weights:“What patterns were learned during training?”
+
+External memory:“What information can the surrounding system retrieve and give me?”
+
+This gives us a useful cross-reference:
+
+Context ↔ Working memory
+
+Learned weights ↔ Long-term learned information
+
+External storage ↔ Human external memory aids
+
+Again, these comparisons describe similar functions, not identical mechanisms.
+
+Key Foundation
+
+When an AI appears to remember something, we should not immediately assume the neural network permanently stored it.
+
+We need to ask:
+
+Where is that information actually coming from?
+
+It could be:
+
+Learned in the weights
+
+Still available in context
+
+Stored externally and retrieved
+
+That distinction becomes particularly important for an AI Behavioural Specialist, because identical-looking AI behaviour can be produced by very different underlying mechanisms.
+
+Same observable behaviour. Different internal explanation.
+
+7. Attention
+
+AI Attention Mechanisms ↔ Human Attention
+
+What Does “Attention” Mean for AI?
+
+When a language model processes text, not every piece of information is equally relevant to what it is currently processing.
+
+An attention mechanism allows the neural network to calculate which parts of the available information are most relevant to other parts.
+
+Very simply:
+
+Attention helps the model determine what information should influence its current processing, and by how much.
+
+A Simple Example
+
+Consider:
+
+“The dog chased the ball because it was moving.”
+
+The word “it” could theoretically refer to several things.
+
+The model needs to determine which earlier information is most relevant:
+
+dog?
+
+ball?
+
+chased?
+
+Through attention, the model calculates relationships between the different tokens.
+
+Conceptually:
+
+“it” →
+
+Compare relationships with other tokens →
+
+dog → some relevanceball → stronger relevancechased → some relevance →
+
+Use those relationships during processing
+
+The model is therefore not simply reading each token independently.
+
+It is continually calculating relationships between tokens.
+
+How Does Attention Actually Work?
+
+This is where we go one layer deeper.
+
+Inside a Transformer-based language model, each token develops numerical representations used for three roles:
+
+Query (Q)What information is this token looking for?
+
+Key (K)What information does another token contain that might be relevant?
+
+Value (V)What information should actually be passed forward if it is relevant?
+
+These are commonly called:
+
+Q → Query
+
+K → Key
+
+V → Value
+
+The model mathematically compares the Query of one token with the Keys of other tokens.
+
+Those comparisons produce attention scores.
+
+Higher score → More influence
+
+Lower score → Less influence
+
+The relevant Values are then combined according to those scores.
+
+Simplified:
+
+Query → Compared with Keys → Attention scores calculated → Values weighted by those scores →New contextual representation
+
+This process is called self-attention when the tokens are attending to other tokens within the same sequence.
+
+Why Is Attention Important?
+
+Consider:
+
+“The trophy would not fit inside the suitcase because it was too large.”
+
+To interpret “it was too large,” the model needs relationships between information separated across the sentence.
+
+Attention allows the model to connect:
+
+“it” ↔ “trophy” ↔ “large”
+
+rather than treating each word as isolated information.
+
+This is one reason modern language models can process relationships across sentences and larger amounts of context.
+
+Attention Connects to Our Previous Sections
+
+We can now connect several mechanisms we've already learned:
+
+Input → Language enters the system
+
+Tokens → Language is divided into computational units
+
+Context → Previous tokens are available for processing
+
+Attention → The model calculates relationships between those tokens
+
+So attention doesn't create the information.
+
+It helps determine:
+
+Which available information matters to the current processing?
+
+The Human Cross-Reference 🧠
+
+Human attention also involves selective processing.
+
+Our environment contains far more information than we can consciously focus on simultaneously.
+
+Imagine sitting in a busy café.
+
+Your sensory system receives:
+
+People talking
+
+Music
+
+Coffee machine
+
+Movement
+
+Phone notifications
+
+Someone speaking directly to you
+
+Yet your attention can prioritise the person speaking to you while much of the remaining information becomes less prominent.
+
+Conceptually:
+
+Available information → Selective attention → Relevant information receives greater processing →Behaviour / cognition
+
+A Psychological Example
+
+A classic example is the cocktail party effect.
+
+You might be focused on one conversation in a noisy room while largely ignoring surrounding conversations.
+
+Then someone across the room says:
+
+your name.
+
+Suddenly your attention shifts.
+
+The information was competing with many other signals, but its personal relevance makes it particularly capable of capturing attention.
+
+AI ↔ Human Comparison
+
+Artificial Intelligence
+
+Human
+
+• Available tokens
+
+• Relationships calculated
+
+• Different information receives different attention weights
+
+• Relevant information influences processing
+
+• Available sensory/cognitive information
+
+• Attention selection
+
+• Some information receives greater processing
+
+• Relevant information influences cognition and behaviour
+
+Both systems therefore deal with a similar problem:
+
+There is information available, but not all information should influence processing equally.
+
+Think of It This Way
+
+Imagine someone tells you:
+
+“Ignore everything else and listen to this.”
+
+Your attention shifts toward that information.
+
+AI attention does not consciously choose to concentrate.
+
+Instead, mathematical relationships determine how strongly different pieces of information influence one another.
+
+So:
+
+Human attention → biological/cognitive prioritisation
+
+AI attention → mathematical weighting of relationships
+
+Similar functional problem.
+
+Completely different machinery.
+
+Key Foundation
+
+Attention allows an AI model to calculate relationships between pieces of information and determine how strongly they should influence one another.
+
+For Transformer language models:
+
+Query → What information is relevant to me?
+
+Key → What information do I contain?
+
+Value → What information do I contribute?
+
+Then:
+
+Query + Key comparison → Attention score → Weighted Values
+
+That is the basic machinery behind self-attention.
+
+And you've actually already seen its physical remains inside your GGUF:
+
+attn_q.weightattn_k.weightattn_v.weight
+
+8. Decision & Prediction
+
+How AI Generates Responses ↔ Human Decision-Making and Prediction
+
+What Does “Prediction” Mean for AI?
+
+A language model generates text by repeatedly predicting what token should come next based on the information currently available to it.
+
+Consider:
+
+“The grass is…”
+
+Possible next tokens might include:
+
+greenwetgrowingdead
+
+The model does not simply search for a stored answer.
+
+Instead, the neural network processes the available context and produces numerical scores representing possible next tokens.
+
+At a simplified level:
+
+Context → Neural network processing → Scores for possible next tokens → Probability distribution →Token selected
+
+How Does the Model Produce a Prediction?
+
+Remember our earlier pathway:
+
+Input → Tokens → Numerical representations → Neural network
+
+After information travels through the neural network, the model produces numerical scores for tokens in its vocabulary.
+
+These raw scores are called logits.
+
+For example, imagine the input:
+
+“The sky is”
+
+The model might internally produce something conceptually resembling:
+
+Possible Token
+
+Logit
+
+blue
+
+8.2
+
+green
+
+3.1
+
+falling
+
+1.7
+
+banana
+
+-2.4
+
+These numbers are not yet probabilities.
+
+A mathematical function called softmax can transform these scores into a probability distribution.
+
+For example:
+
+Possible Token
+
+Probability
+
+blue
+
+92%
+
+green
+
+1%
+
+falling
+
+0.3%
+
+banana
+
+0.01%
+
+These numbers are simplified examples.
+
+The important mechanism is:
+
+Neural network → Logits → Probabilities → Token selection
+
+How Does Prediction Become a Sentence?
+
+This is where something surprisingly simple creates something extremely complex.
+
+The model predicts one token at a time.
+
+For example:
+
+Input:The →
+
+Predict next token:dogNow the context becomes:The dog →
+
+Predict again:ranNow:The dog ran →
+
+Predict again:outsideEventually:The dog ran outside.`
+
+Each newly generated token becomes part of the information used to predict the next token.
+
+So response generation is essentially a loop:
+
+Context → Predict token → Add token to context → Predict next token → Repeat
+
+This process is called autoregressive generation.
+
+Is the Highest Probability Always Selected?
+
+Not necessarily.
+
+If AI always selected the single highest-probability token, responses could become extremely repetitive and predictable.
+
+Instead, generation systems can use different sampling strategies.
+
+One setting you may have encountered is:
+
+Temperature
+
+Temperature changes how much variation is allowed when selecting between possible tokens.
+
+Very simplified:
+
+Lower temperature → More predictable choices
+
+Higher temperature → More variation in choices
+
+This does not change what the model has learned.
+
+It changes how predictions are selected during generation.
+
+Where Does the “Decision” Happen?
+
+This requires an important distinction.
+
+When we say an AI decides, we are describing observable behaviour.
+
+Underneath that behaviour is a prediction mechanism.
+
+For a language model:
+
+Possible outputs exist → The model calculates numerical relationships →Possible tokens receive scores → A selection mechanism chooses one
+
+Therefore, what appears externally as:
+
+“The AI decided to say this.”
+
+can internally be:
+
+“This token was selected from a probability distribution produced by the neural network.”
+
+That distinction becomes particularly important when analysing AI behaviour.
+
+Connecting Our Previous Sections
+
+We can now connect nearly everything we've learned:
+
+Input → Information enters the system
+
+Tokens → Language becomes computational units
+
+Context / Memory → Previous information remains available
+
+Attention → Relationships between information are calculated
+
+Learned Weights → Training influences how information is processed
+
+Prediction → Possible next tokens receive scores
+
+Selection → A token is chosen
+
+Repeat → A response emerges
+
+We're starting to see the machine as one connected mechanism rather than isolated terminology. 🔬
+
+The Human Cross-Reference 🧠
+
+Humans also constantly generate predictions.
+
+The brain uses previous experience and current information to anticipate what may happen next.
+
+Imagine seeing:
+
+Dark clouds forming outside.
+
+Based on previous experience:
+
+Dark clouds → rain is more likely
+
+You might decide:
+
+“I'll take an umbrella.”
+
+Conceptually:
+
+Current information → Previous experience → Prediction of possible outcome → Decision →Behaviour
+
+Prediction therefore contributes to human decision-making.
+
+Human Decisions Are More Complex
+
+Human decision-making can involve many interacting factors:
+
+Past experience
+
+Emotion
+
+Memory
+
+Attention
+
+Goals
+
+Motivation
+
+Social context
+
+Perceived consequences
+
+Values
+
+Uncertainty
+
+For example:
+
+Two people can receive exactly the same information and make completely different decisions because their internal histories and motivations differ.
+
+This creates an interesting comparison with AI.
+
+AI ↔ Human Comparison
+
+Artificial Intelligence
+
+Human
+
+• Current context
+
+• Learned patterns
+
+• Possible outputs evaluated
+
+• Prediction
+
+• Selection
+
+• Generated response
+
+• Current situation
+
+• Previous learning + internal state
+
+• Possible outcomes considered/predicted
+
+• Decision
+
+• Behaviour
+
+Both systems therefore use past information and current information to influence what happens next.
+
+But again, the underlying mechanisms are different.
+
+Think of It This Way
+
+You're driving and see a traffic light turn yellow.
+
+Your brain rapidly uses:
+
+Current information + previous experience + predicted consequences
+
+to produce behaviour:
+
+Brake
+
+or
+
+Continue
+
+A language model encounters:
+
+“The traffic light turned…”
+
+and uses:
+
+Current context + learned patterns
+
+to predict something such as:
+
+yellow
+
+Both involve previous information influencing a prediction about what comes next.
+
+But the human is making a behavioural decision within a physical environment involving goals and consequences.
+
+The language model is performing mathematical prediction over tokens.
+
+Key Foundation
+
+A language model generates responses through repeated prediction.
+
+At its simplest:
+
+Context → Neural network → Logits → Probabilities → Token selection → Repeat
+
+One token becomes two.
+
+Two become three.
+
+Three become a sentence.
+
+Sentences become paragraphs.
+
+And eventually you get something that looks remarkably like a system thinking and deciding, even though underneath we can trace the mechanism back to repeated numerical prediction.
+
+9. Behaviour & Output
+
+AI-Generated Behaviour ↔ Human Behavioural Responses
+
+What Does “Behaviour” Mean for AI?
+
+When discussing humans, behaviour usually refers to observable actions or responses.
+
+We can apply a similar observational concept to AI.
+
+For an AI system, behaviour is what the system does in response to information or conditions.
+
+For a language model, its most obvious behaviour is its output.
+
+For example:
+
+Input: “Explain gravity to a five-year-old.” → AI processing →Output: A simplified explanation of gravity.
+
+The generated response is something we can observe and analyse, even though the mechanisms producing it are hidden underneath.
+
+What is Output?
+
+Output is information produced by a system after processing input.
+
+Depending on the AI system, output could include:
+
+Text
+
+Images
+
+Audio
+
+Video
+
+Predictions
+
+Classifications
+
+Computer actions
+
+Tool use
+
+For a language model:
+
+Input → Internal Processing → Generated Tokens → Output
+
+This connects directly to Section 8.
+
+The model repeatedly predicts tokens until those tokens collectively become an observable response.
+
+From Prediction to Behaviour
+
+We can now connect the internal mechanism to what the user actually experiences.
+
+Imagine:
+
+Human:“Can you help me understand this problem?”
+
+Internally:
+
+Input → Tokenisation → Context → Attention → Learned weights → Prediction →Token generation
+
+Externally:
+
+AI response
+
+The user does not normally see the thousands or millions of calculations occurring underneath.
+
+They see the behaviour produced by those calculations.
+
+This distinction is important:
+
+Output is observable. The mechanism producing the output is largely internal.
+
+The Same AI Can Produce Different Behaviour
+
+AI behaviour is not necessarily fixed.
+
+The same model can respond differently depending on factors such as:
+
+Input
+
+Context
+
+Previous conversation
+
+System instructions
+
+Available tools
+
+Sampling settings
+
+Retrieved information
+
+For example:
+
+“Tell me about sharks.”
+
+and:
+
+“Explain sharks to a frightened six-year-old.”
+
+refer to the same subject.
+
+But the additional context changes the likely output.
+
+Therefore:
+
+Changed input/context → Changed processing conditions → Changed behaviour
+
+This becomes particularly important when studying AI behaviour.
+
+Observable Behaviour Does Not Always Reveal the Mechanism
+
+Suppose an AI says:
+
+“I remember you telling me that yesterday.”
+
+From the behaviour alone, it appears that the AI remembered.
+
+But Section 6 taught us that several mechanisms could produce that behaviour:
+
+Context
+
+External memory
+
+Retrieved conversation information
+
+Learned model behaviour
+
+Therefore:
+
+We should not automatically infer an internal mechanism purely from observable AI behaviour.
+
+The same principle appears constantly within psychology.
+
+The Human Cross-Reference 🧠
+
+Psychology frequently examines the relationship between:
+
+Stimulus → Internal Processing → Behaviour
+
+Imagine someone receives criticism at work.
+
+Stimulus:Critical feedback →
+
+Internal processing:Interpretation, memory, emotion, beliefs, expectations →
+
+Behaviour:Defend themselves, withdraw, ask questions, become angry, laugh, remain calm, etc.
+
+
+The observable behaviour is the output.
+
+But two humans receiving the same stimulus may respond completely differently.
+
+Why Humans Produce Different Responses
+
+Human behavioural responses can be influenced by:
+
+Learning history
+
+Memory
+
+Emotional state
+
+Personality
+
+Attention
+
+Beliefs
+
+Motivation
+
+Social environment
+
+Current context
+
+Therefore:
+
+Same stimulus ≠ Same behaviour
+
+because the internal conditions can differ.
+
+AI ↔ Human Comparison
+
+Artificial Intelligence
+
+Human
+
+• Input
+
+• Internal computational processing
+
+• Output
+
+• Observable AI behaviour
+
+• Stimulus / information
+
+• Internal cognitive and biological processing
+
+• Response
+
+• Observable human behaviour
+
+This gives us a powerful shared framework:
+
+Input → Internal Process → Observable Output
+
+The mechanisms inside each system are different.
+
+But behaviour gives us something we can observe, measure, compare and investigate.
+
+Think of It This Way
+
+Imagine two black boxes.
+
+Human Black Box 🧠
+
+You cannot directly observe another person's thoughts.
+
+You provide information. → Something happens internally. → You observe their behaviour.
+
+From that behaviour, you form hypotheses about what may have happened internally.
+
+AI Black Box 🤖
+
+You provide a prompt. → Large amounts of mathematical processing occur internally. →You observe the output.
+
+Again, you can investigate how changes to the input or conditions change the resulting behaviour.
+
+But you should be careful about assuming why the behaviour occurred.
+
+Behavioural Analysis
+
+This is where your psychology background begins becoming particularly relevant.
+
+Instead of only asking:
+
+“What did the AI say?”
+
+we can begin asking:
+
+“What conditions produced this behaviour?”
+
+For example:
+
+Change the wording of the input → Does behaviour change?
+
+Change the context → Does behaviour change?
+
+Change the information available → Does behaviour change?
+
+Repeat the same interaction → Is the behaviour consistent?
+
+Now we are no longer simply using AI.
+
+We are beginning to observe AI behaviour experimentally.
+
+Key Foundation
+
+AI output is the observable result of internal computational processes.
+
+Human behaviour is the observable result of interacting biological, cognitive and environmental processes.
+
+In both cases, observing the output tells us what happened.
+
+It does not automatically tell us why it happened.
+
+That requires investigation.
+
+So our shared framework becomes:
+
+Input / Stimulus → Internal Processing → Output / Behaviour → Observation → Hypothesis →Testing
+
+10. Human-AI Interaction
+
+What Happens When Both Systems Begin Interacting With and Influencing Each Other
+
+What is Human-AI Interaction?
+
+Human-AI interaction occurs when a human and an artificial intelligence system exchange information and respond to each other's behaviour.
+
+So far, we have examined the systems separately:
+
+Human 🧠
+
+and
+
+AI 🤖
+
+Now we connect them:
+
+Human ↔ AI
+
+The human provides information to the AI.
+
+The AI processes that information and produces a response.
+
+The human then interprets that response and may change their own behaviour.
+
+That new behaviour becomes further input for the AI.
+
+This creates a feedback loop.
+
+The Basic Interaction Loop
+
+Consider a simple conversation:
+
+Human asks a question → AI processes the question → AI generates a response →Human interprets the response → Human changes or develops their next response →AI processes the new information
+
+And the cycle continues:
+
+Human → AI → Human → AI → Human → AI
+
+Neither side of the interaction exists completely independently once the conversation begins.
+
+Each new response becomes part of the conditions influencing what happens next.
+
+A Simple Example
+
+Imagine someone asks:
+
+Human:“Explain artificial intelligence.”
+
+The AI gives a highly technical response.
+
+The human does not understand it.
+
+So they respond:
+
+“Explain that more simply.”
+
+The AI now changes its behaviour based on the human's feedback. →The AI provides a simpler explanation. → The human understands more. →Their next question becomes more specific.
+
+The interaction has changed both the conversation and the human's understanding.
+
+Humans Influence AI Behaviour
+
+We already know from previous sections that AI output can change depending on:
+
+Input
+
+Context
+
+Instructions
+
+Previous conversation
+
+Therefore, humans can influence AI behaviour through the way they interact with it.
+
+For example:
+
+Different wording → Different AI response
+
+More context → Different AI response
+
+Correction → Different AI response
+
+Emotional language → Potentially different AI response
+
+Repeated interaction → Changing conversational context
+
+The human is therefore not simply receiving AI output.
+
+They are also helping create the conditions under which that output occurs.
+
+AI Can Influence Human Behaviour
+
+The relationship also operates in the opposite direction.
+
+AI responses can influence:
+
+Decisions
+
+Beliefs
+
+Emotions
+
+Attention
+
+Learning
+
+Problem-solving
+
+Confidence
+
+Future behaviour
+
+For example:
+
+A person asks an AI for advice. →
+
+The AI provides a recommendation. →
+
+The human evaluates the recommendation. →
+
+The human changes their behaviour based partly on that information.
+
+The AI output has now become an input into the human cognitive system.
+
+The Feedback Loop
+
+This produces something important:
+
+Human Behaviour becomes AI Input which produces AI Behaviourwhich becomes Human Input which produces Human Behaviourand the cycle continues.
+
+So:
+
+Human behaviour → AI behaviour → Human behaviour → AI behaviour
+
+This is a dynamic interaction, not simply information travelling in one direction.
+
+The Psychology Layer 🧠
+
+Humans do not interact with AI objectively.
+
+We bring our own:
+
+Expectations
+
+Previous experiences
+
+Beliefs
+
+Emotions
+
+Trust
+
+Biases
+
+Goals
+
+Communication styles
+
+Knowledge
+
+Two people can therefore interact with the same AI system and have very different experiences.
+
+One person may trust the AI heavily.
+
+Another may distrust everything it produces.
+
+One may challenge its responses.
+
+Another may accept them immediately.
+
+One may understand how prompting changes AI behaviour.
+
+Another may assume every response represents an objective answer.
+
+Therefore:
+
+AI behaviour cannot always be understood without also examining the human interacting with it.
+
+The AI Layer 🤖
+
+The AI also brings conditions into the interaction:
+
+Training
+
+Learned weights
+
+System instructions
+
+Context
+
+Memory systems
+
+Available tools
+
+Safety rules
+
+Generation settings
+
+Information available to the model
+
+These conditions influence how the AI responds to the human.
+
+Therefore:
+
+Human-AI interaction is produced by variables on both sides of the relationship.
+
+Think of It This Way
+
+In psychology, we would rarely examine a person's behaviour while completely ignoring their environment.
+
+Human behaviour occurs within a context.
+
+The same principle can be applied here.
+
+If we observe an unusual AI response, instead of immediately saying:
+
+“The AI is behaving badly.”
+
+we might investigate:
+
+What did the human ask?
+
+How was it worded?
+
+What happened earlier in the interaction?
+
+What information did the AI have available?
+
+What instructions were influencing it?
+
+How did the human respond afterward?
+
+Now we are examining the interaction, rather than blaming one side of the system.
+
+Human ↔ AI Cross-Influence
+
+We can represent the relationship as:
+
+Human internal state → Human behaviour / prompt → AI input → AI internal processing →AI output / behaviour → Human input → Human internal processing →Changed human behaviour
+
+Then the loop begins again.
+
+This means human-AI interaction can evolve over time.
+
+A Real Example: Learning With AI
+
+This document itself provides a useful example.
+
+A human asks an AI to explain something. →
+
+The AI provides an explanation. →
+
+The human understands part of it but identifies a missing layer. →
+
+The human asks a more specific question. →
+
+The AI changes the depth of its explanation. →
+
+The human develops a stronger understanding. →
+
+That understanding changes the next question.
+
+
+The AI is influencing the human's learning.
+
+But simultaneously:
+
+The human's feedback is shaping the AI's subsequent behaviour within the interaction.
+
+Neither side alone completely explains the resulting conversation.
+
+The interaction itself becomes something worth studying.
+
+Why This Matters in Organisations
+
+Now imagine this happening across an organisation.
+
+Employees ↔ AI
+
+Customers ↔ AI
+
+Managers ↔ AI
+
+AI ↔ Organisational processes
+
+Different humans may interact with the same system differently.
+
+Different AI responses may then influence human behaviour differently.
+
+This could affect:
+
+Decision-making
+
+Productivity
+
+Communication
+
+Trust
+
+Learning
+
+Customer experiences
+
+Errors
+
+Reliance on automation
+
+Workplace behaviour
+
+At this point, understanding the technology alone may not be enough.
+
+Understanding the human alone may not be enough either.
+
+We need to understand the relationship between them.
+
+Key Foundation
+
+Human-AI interaction is a two-way behavioural system.
+
+Humans influence AI through their inputs, instructions, corrections and interaction patterns.
+
+AI influences humans through the information, recommendations and responses it produces.
+
+This creates a feedback loop:
+
+Human behaviour → AI behaviour → Human behaviour → AI behaviour
+
+The central question therefore changes from:
+
+“How does the AI behave?”
+
+to:
+
+“What happens to behaviour when humans and AI begin influencing each other?”
+
+11. Similarities, Differences & Limits
+
+Where the Psychological Comparisons Work, Where They Don't, and Why
+
+Why Compare Humans and AI?
+
+Throughout this document, we have repeatedly compared artificial intelligence mechanisms with concepts from human psychology and cognition.
+
+For example:
+
+AI attention ↔ Human attention
+
+AI learning ↔ Human learning
+
+AI context ↔ Human working memory
+
+AI output ↔ Human behaviour
+
+These comparisons are useful because they allow unfamiliar AI mechanisms to connect with concepts we already understand.
+
+However, there is an important principle:
+
+Similar function does not necessarily mean similar mechanism.
+
+Two systems can solve a similar problem while doing so in completely different ways.
+
+Functional Similarity
+
+A functional similarity occurs when two systems perform broadly comparable roles.
+
+Consider memory.
+
+AI 🤖
+
+Context allows previously provided information to influence current processing.
+
+Human 🧠
+
+Working memory allows currently available information to influence thinking and behaviour.
+
+Both systems therefore solve a similar problem:
+
+How can previous information remain available for current processing?
+
+That is a useful comparison.
+
+But it does not mean:
+
+AI context = Human working memory
+
+The functions overlap.
+
+The mechanisms differ.
+
+Different Machinery, Similar Problems
+
+Both humans and AI encounter several surprisingly similar information-processing problems.
+
+They need mechanisms for:
+
+Receiving information
+
+Representing information internally
+
+Identifying relevant information
+
+Learning from previous information
+
+Retaining information
+
+Predicting outcomes
+
+Producing responses
+
+But the machinery used to solve these problems is very different.
+
+Artificial Intelligence
+
+Uses mechanisms including:
+
+Digital computation
+
+Tokens
+
+Numerical representations
+
+Weights
+
+Attention calculations
+
+Probability distributions
+
+Algorithms
+
+Humans
+
+Use biological mechanisms involving:
+
+Neurons
+
+Synapses
+
+Sensory systems
+
+Neurotransmitters
+
+Brain networks
+
+Memory systems
+
+Physiological states
+
+Therefore:
+
+Similar problem ≠ Same solution
+
+Where the Comparison Works
+
+The comparison works particularly well when we remain at the functional level.
+
+For example:
+
+Function
+
+AI 🤖
+
+Human 🧠
+
+Receive information
+
+Input
+
+Sensory input
+
+Represent information
+
+Numerical representations
+
+Neural representations
+
+Prioritise information
+
+Attention mechanisms
+
+Attention
+
+Change from experience
+
+Weight adjustment
+
+Learning / neural plasticity
+
+Temporary information
+
+Context
+
+Working memory
+
+Retained learning
+
+Model weights
+
+Long-term learning
+
+Anticipate outcomes
+
+Prediction
+
+Prediction
+
+Produce response
+
+Output
+
+Behaviour
+
+This allows us to ask:
+
+What problem is each system solving?
+
+rather than immediately assuming:
+
+Are these systems the same?
+
+Where the Comparison Begins to Break
+
+Problems appear when a functional analogy is treated as a literal equivalence.
+
+For example:
+
+AI weight ≠ Human synapse
+
+There is a useful conceptual relationship because both can influence how information travels through their respective systems.
+
+But a biological synapse is an extraordinarily complex physical structure involving cells, chemistry, electrical activity and biological regulation.
+
+An AI weight is a numerical parameter used within mathematical computation.
+
+Likewise:
+
+AI attention ≠ Human attention
+
+AI context ≠ Human working memory
+
+Token ≠ Human word
+
+Neural network ≠ Human brain
+
+The terminology can sound similar because AI development has historically borrowed concepts and language from neuroscience and cognitive science.
+
+But shared terminology does not prove identical mechanisms.
+
+The Cell ↔ Bit Comparison
+
+Earlier, we developed another conceptual comparison:
+
+Biological system → Cells
+
+Computational system → Bits (0 and 1)
+
+This comparison works at the level of foundational building blocks.
+
+Complex biological systems ultimately depend upon enormous arrangements of biological cells.
+
+Complex digital systems ultimately depend upon enormous arrangements of binary states.
+
+However:
+
+Cell ≠ Bit
+
+A cell is an extremely complex biological system.
+
+A bit represents one of two possible informational states:
+
+0 or 1
+
+So the useful comparison is not:
+
+“A bit is the computer version of a cell.”
+
+Instead:
+
+“Both can be viewed as foundational layers from which increasingly complex systems emerge.”
+
+That preserves the insight without confusing the mechanisms.
+
+Behavioural Similarity Can Be Misleading
+
+This becomes particularly important when observing AI behaviour.
+
+Suppose an AI says:
+
+“I understand how you feel.”
+
+The observable behaviour resembles something a human might say when expressing empathy.
+
+But the similarity of the sentence does not establish that the internal processes producing it are the same.
+
+The human response might involve:
+
+Emotional experience
+
+Memory
+
+Social understanding
+
+Physiological responses
+
+Empathy
+
+The AI response might involve:
+
+Context
+
+Learned language patterns
+
+Attention
+
+Token prediction
+
+System instructions
+
+The outputs can look remarkably similar while the mechanisms underneath remain radically different.
+
+The Black Box Problem
+
+This creates an important behavioural-analysis problem.
+
+We observe:
+
+Input → Unknown internal processing → Output
+
+If the output resembles human behaviour, humans naturally interpret it using concepts from human psychology.
+
+For example:
+
+“The AI is confused.”
+
+“The AI remembers me.”
+
+“The AI is angry.”
+
+“The AI understands.”
+
+These descriptions may sometimes be useful shorthand.
+
+But an AI Behavioural Specialist should ask another question:
+
+What observable behaviour are we describing, and what mechanism could actually be producing it?
+
+This prevents psychological language from automatically becoming a claim about AI's internal state.
+
+The Reverse Problem
+
+There is also a danger in the opposite direction.
+
+Because AI performs some cognitive-like tasks mathematically, we should not assume human cognition can therefore be completely explained using AI mechanisms.
+
+For example:
+
+An AI language model predicts tokens.
+
+Humans also make predictions.
+
+That does not automatically mean:
+
+Human thought = next-token prediction
+
+The comparison may help generate hypotheses.
+
+It does not establish biological equivalence.
+
+This boundary works both ways:
+
+Do not automatically humanise AI.
+
+and
+
+Do not automatically computerise humans.
+
+Unknowns
+
+There are also areas where comparison reaches the limits of current understanding.
+
+Humans possess subjective experiences such as:
+
+Pain
+
+Emotion
+
+Sensory experience
+
+Self-awareness
+
+Conscious experience
+
+We know humans report these experiences and can study their relationships with brain activity and behaviour.
+
+However, explaining exactly how subjective experience arises from biological processes remains a major unresolved problem.
+
+This creates an important boundary when comparing humans and AI.
+
+Observable AI behaviour alone cannot tell us whether anything resembling subjective experience exists internally.
+
+Therefore, some questions cannot currently be resolved simply by comparing outputs.
+
+They remain open research questions.
+
+Think of It This Way
+
+Imagine two machines that both produce:
+
+2 + 2 = 4
+
+One uses electronic circuitry.
+
+Another uses mechanical gears.
+
+Same problem.
+
+Same answer.
+
+Different internal mechanism.
+
+Human and AI systems can sometimes display something similar:
+
+Similar function → Similar observable behaviour → but Different underlying machinery
+
+The behavioural similarity is still worth studying.
+
+We simply need to avoid assuming that similarity automatically means equivalence.
+
+Why This Matters for an AI Behavioural Specialist
+
+This distinction becomes fundamental to the professional model we are developing.
+
+An AI Behavioural Specialist should be capable of holding two ideas simultaneously:
+
+AI behaviour can meaningfully be studied using concepts from psychology and behavioural science.
+
+while also recognising:
+
+AI should not automatically be interpreted as though it possesses human psychological mechanisms.
+
+The comparison becomes a research tool, not a conclusion.
+
+Key Foundation
+
+Human psychology provides powerful frameworks for investigating:
+
+Behaviour
+
+Learning
+
+Attention
+
+Memory
+
+Decision-making
+
+Communication
+
+Interaction
+
+AI systems demonstrate functional behaviours that overlap with several of these areas.
+
+That overlap creates a valuable field for comparison.
+
+But throughout this document, we maintain one rule:
+
+Compare the function. Investigate the mechanism. Do not assume equivalence.
+
+That lets us use psychology to understand AI behaviour without forcing either system to become the other.
+
+🧠 Human ↔ Function ↔ AI 🤖
+
+12. AI Behavioural Specialist Framework
+
+Applying This Knowledge to Understanding Human-AI Behaviour Within Organisations
+
+What is an AI Behavioural Specialist?
+
+An AI Behavioural Specialist examines how humans and artificial intelligence behave, interact and influence each other within real-world environments.
+
+The focus is not simply:
+
+“How does the AI work?”
+
+Nor is it simply:
+
+“How do the humans behave?”
+
+The focus is the relationship:
+
+🧠 Human Behaviour ↔ AI Behaviour 🤖
+
+Within an organisation, AI becomes part of the environment in which people:
+
+Communicate
+
+Make decisions
+
+Solve problems
+
+Learn
+
+Complete tasks
+
+Interpret information
+
+Interact with customers
+
+Respond to uncertainty
+
+Once AI enters these processes, understanding the technology alone may not explain what happens.
+
+Human behaviour becomes part of the system.
+
+The Foundation We Have Built
+
+The previous sections give us the foundations required to begin analysing this relationship.
+
+We now understand that AI systems involve mechanisms including:
+
+Input
+
+Tokens
+
+Numerical representations
+
+Learning
+
+Weights
+
+Memory and context
+
+Attention
+
+Prediction
+
+Output
+
+Observable behaviour
+
+We also understand that humans have their own interacting mechanisms involving:
+
+Perception
+
+Learning
+
+Memory
+
+Attention
+
+Decision-making
+
+Emotion
+
+Communication
+
+Behaviour
+
+And Section 10 connected them:
+
+Human behaviour → AI input → AI behaviour → Human input → Human behaviour
+
+This interaction loop becomes the central object of investigation.
+
+The Organisational Environment
+
+Now place that interaction inside a business.
+
+An employee uses AI to help make a decision.
+
+A customer interacts with an AI assistant.
+
+A manager uses AI-generated information to evaluate a situation.
+
+A worker uses AI to draft communication.
+
+A team begins relying on AI to complete routine tasks.
+
+Each situation creates a system containing at least three components:
+
+Human 🧠
+
+AI 🤖
+
+Environment 🏢
+
+Therefore:
+
+Human ↔ AI ↔ Organisation
+
+The organisation influences how the AI is used.
+
+The AI influences how people behave.
+
+People influence how the AI is used.
+
+Over time, these interactions can influence the organisation itself.
+
+The Behavioural System
+
+A useful starting framework is:
+
+Organisational Environment → Human Input / Behaviour → AI Processing → AI Output / Behaviour →Human Interpretation → Human Decision / Behaviour → Organisational Outcome
+
+Then the outcome feeds back into future behaviour.
+
+This means we are examining a behavioural system, rather than an isolated technology.
+
+Layer 1: The Human
+
+The first layer examines the person interacting with the AI.
+
+Questions might include:
+
+What does the person believe the AI can do?
+
+How much do they trust it?
+
+Do they understand its limitations?
+
+How do they communicate with it?
+
+Do they challenge its responses?
+
+Do they verify important information?
+
+How does AI affect their confidence?
+
+Are they becoming more or less dependent on it?
+
+Does their behaviour change when AI is available?
+
+The objective is not simply to judge whether the employee is using AI “correctly.”
+
+The objective is to understand the behavioural relationship developing between the human and the system.
+
+Layer 2: The AI
+
+The second layer examines the observable behaviour of the AI system.
+
+Questions might include:
+
+How does the AI respond to different users?
+
+How consistent are its responses?
+
+How does changing context affect its behaviour?
+
+What happens when instructions are ambiguous?
+
+What happens when information is missing?
+
+How confidently does it communicate uncertain information?
+
+How does it respond when challenged or corrected?
+
+What conditions produce undesirable outputs?
+
+The mechanisms learned earlier become useful here.
+
+Instead of treating AI behaviour as mysterious, we can investigate variables such as:
+
+Input
+
+Context
+
+Memory
+
+Instructions
+
+Available information
+
+Tools
+
+Generation behaviour
+
+Layer 3: The Interaction
+
+This is where the specialist focus becomes particularly important.
+
+Sometimes neither the human nor the AI is independently the problem.
+
+The problem emerges from the interaction between them.
+
+For example:
+
+AI produces a confident answer. →
+
+Employee interprets confidence as accuracy. →
+
+Employee does not verify the information. →
+
+Incorrect information enters a business process. →
+
+Another employee assumes it was already verified. →
+
+The information influences a decision.
+
+The final error cannot be fully explained by saying:
+
+“The AI was wrong.”
+
+Nor:
+
+“The employee made a mistake.”
+
+The failure developed through the interaction.
+
+The behaviour of one system changed the behaviour of the other.
+
+Layer 4: The Organisation
+
+Human-AI interaction does not occur in a vacuum.
+
+Organisations create conditions that influence behaviour.
+
+These might include:
+
+Policies
+
+Training
+
+Workload
+
+Time pressure
+
+Leadership
+
+Workplace culture
+
+Performance expectations
+
+Available technology
+
+AI access
+
+Verification procedures
+
+Accountability
+
+Imagine an organisation tells employees:
+
+“Always verify AI-generated information.”
+
+But employees are simultaneously given workloads that leave little time for verification.
+
+The written policy says one thing.
+
+The environment may reinforce another behaviour.
+
+That is a behavioural problem, not simply a technological one.
+
+The Four-Layer Framework
+
+We can therefore organise an AI Behavioural Specialist assessment around four interacting layers:
+
+🧠 HumanWhat is the person doing, thinking, interpreting and learning? →
+
+🤖 AIWhat behaviour is the AI producing, and under what conditions? →
+
+🔄 InteractionHow are the human and AI influencing each other's behaviour? →
+
+🏢 OrganisationWhat environmental conditions are shaping the entire interaction?
+
+Together:
+
+Human ↔ AI ↔ Interaction ↔ Organisation
+
+None should automatically be examined in isolation.
+
+Behavioural Risks
+
+This framework can help identify risks that traditional technical assessments may not fully capture.
+
+For example:
+
+Over-reliance
+
+A person begins accepting AI output without sufficient evaluation.
+
+Under-reliance
+
+Employees distrust useful AI systems and avoid them unnecessarily.
+
+Automation bias
+
+People give excessive weight to recommendations because they came from an automated system.
+
+Misinterpretation
+
+Users misunderstand what an AI response actually represents.
+
+Anthropomorphism
+
+Human psychological characteristics are attributed to AI behaviour without sufficient basis.
+
+Skill degradation
+
+Repeated delegation of particular tasks may reduce opportunities for humans to practise those skills.
+
+Communication problems
+
+Poor interaction patterns produce poor AI outputs, which then reinforce frustration or incorrect assumptions about the system.
+
+False confidence
+
+Fluent AI output may be interpreted as evidence of accuracy or expertise.
+
+These are not purely AI problems.
+
+They are human-AI behavioural problems.
+
+Behavioural Opportunities
+
+The same framework should not focus only on risks.
+
+Human-AI interaction can also create opportunities.
+
+AI may support:
+
+Learning
+
+Accessibility
+
+Decision support
+
+Creativity
+
+Communication
+
+Productivity
+
+Knowledge access
+
+Problem-solving
+
+Training
+
+Reflection
+
+The specialist therefore asks not only:
+
+“What could go wrong?”
+
+but also:
+
+“What conditions produce useful, healthy and effective human-AI interaction?”
+
+Observation Before Interpretation
+
+Section 11 becomes particularly important here.
+
+Suppose employees repeatedly ignore an AI tool.
+
+It would be easy to conclude:
+
+“Employees are resistant to AI.”
+
+But behavioural investigation might reveal:
+
+The tool produces poor results.
+
+Employees were never properly trained.
+
+The interface interrupts their workflow.
+
+They do not understand when the tool should be used.
+
+Previous failures damaged trust.
+
+The AI increases rather than reduces workload.
+
+Therefore:
+
+Observe behaviour first. Investigate conditions second. Interpret third.
+
+This protects the specialist from turning assumptions into conclusions.
+
+A Practical Investigation Process
+
+The framework can now become a practical method.
+
+1. ObserveWhat is actually happening? →
+
+2. IdentifyWhich behaviours appear important? →
+
+3. InvestigateWhat human, AI, interaction and organisational variables may be contributing? →
+
+4. Form a HypothesisWhat mechanism might explain the observed behaviour? →
+
+5. TestChange conditions or collect further information. →
+
+6. EvaluateDid behaviour change as predicted? →
+
+7. ImproveModify training, systems, processes or interaction design. →
+
+8. MonitorObserve whether the improvement remains effective over time.
+
+This gives us:
+
+Observation → Hypothesis → Testing → Intervention → Evaluation
+
+That should feel extremely familiar from behavioural science.
+
+Example: AI Over-Reliance
+
+Imagine a business notices employees copying AI-generated information directly into reports.
+
+Observation
+
+Employees frequently accept AI output without verification.
+
+Human Layer
+
+Do employees understand AI limitations?
+
+Do they believe fluent responses are usually accurate?
+
+AI Layer
+
+Does the AI communicate uncertainty effectively?
+
+Does it produce authoritative-sounding responses when uncertain?
+
+Interaction Layer
+
+Does confident AI language increase human trust?
+
+Does repeated success reinforce reliance?
+
+Organisational Layer
+
+Are employees given verification procedures?
+
+Do deadlines discourage checking?
+
+Has appropriate AI training been provided?
+
+Now the problem has changed from:
+
+“Employees shouldn't trust AI.”
+
+into a testable behavioural system.
+
+Intervention
+
+An intervention could then target the actual contributing variables.
+
+Depending on what the investigation discovers, this might involve:
+
+Employee education
+
+Changes to AI instructions
+
+Verification procedures
+
+Interface changes
+
+Workflow redesign
+
+Clearer responsibility
+
+AI literacy training
+
+Changes to organisational policy
+
+Then behaviour can be observed again.
+
+Before intervention → Intervention → After intervention → Compare behaviour and outcomes
+
+Now the organisation is not simply adopting AI.
+
+It is learning how to manage the behavioural relationship between humans and AI.
+
+The Role of Psychology
+
+Psychology contributes methods and concepts for understanding:
+
+Behaviour
+
+Cognition
+
+Learning
+
+Trust
+
+Attention
+
+Decision-making
+
+Motivation
+
+Communication
+
+Social influence
+
+Human factors
+
+AI knowledge contributes understanding of:
+
+Model behaviour
+
+Training
+
+Context
+
+Attention mechanisms
+
+Prediction
+
+Output generation
+
+System limitations
+
+AI capabilities
+
+AI-human interfaces
+
+The AI Behavioural Specialist sits at the intersection:
+
+Psychology 🧠 + Artificial Intelligence 🤖 + Organisations 🏢
+
+The specialist does not need to replace:
+
+AI engineers
+
+Cybersecurity specialists
+
+Data scientists
+
+Psychologists
+
+Managers
+
+AI governance professionals
+
+Instead, the specialist provides another perspective:
+
+Understanding what happens behaviourally when humans and AI begin working together.
+
+Think of It This Way
+
+An organisation might technically deploy an excellent AI system.
+
+The model works.
+
+The infrastructure works.
+
+The security works.
+
+The software works.
+
+And the implementation can still fail.
+
+Why?
+
+Because eventually:
+
+A human has to interact with the fucking thing. 😂
+
+And once that happens, technology becomes part of a behavioural environment.
+
+That interaction can produce:
+
+Trust
+
+Distrust
+
+Reliance
+
+Resistance
+
+Learning
+
+Confusion
+
+Adaptation
+
+Errors
+
+New behaviours
+
+Those outcomes deserve investigation just as much as the technology itself.
+
+The AI Behavioural Specialist Framework
+
+The complete framework can therefore be represented as:
+
+1. HUMAN 🧠Understand the person. →
+
+2. AI 🤖Understand the system. →
+
+3. INTERACTION 🔄Understand how each influences the other. →
+
+4. ORGANISATION 🏢Understand the environment shaping both. →
+
+5. OBSERVE 🔬Identify behavioural patterns. →
+
+6. INVESTIGATE 🔎Identify possible mechanisms and contributing variables. →
+
+7. TEST 🧪Test explanations rather than assuming them. →
+
+8. INTERVENE 🛠️Improve the conditions producing behaviour. →
+
+9. EVALUATE 📊Determine whether the intervention actually worked.
+
+
+Key Foundation
+
+An AI Behavioural Specialist studies neither humans nor artificial intelligence completely independently.
+
+The object of study is the behavioural system created when they interact.
+
+The central principle is:
+
+Understand the human. Understand the AI. Observe the interaction. Investigate the environment. Test before concluding.
+
+And that brings the entire course together:
+
+Input → Tokens & Representation → Learning → Memory → Attention → Prediction → Behaviour →Human-AI Interaction → Organisational Behaviour

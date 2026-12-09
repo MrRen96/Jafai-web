@@ -1,11 +1,10 @@
 "use strict";
 
-const fs = require("node:fs/promises");
-const path = require("node:path");
 const { Readable } = require("node:stream");
 const { pipeline } = require("node:stream/promises");
 
 const { buildPublicSystemPrompt, buildPublicDynamicTraits } = require("./lib/public-persona");
+const { buildKnowledgeContext } = require("./lib/knowledge");
 const {
   inferIntent,
   isPdfRequest,
@@ -24,32 +23,6 @@ const {
   formatPatternTranscript,
   buildPatternProtocolPrompt,
 } = require("./lib/pattern");
-
-async function loadKnowledge() {
-  const knowledgeDirectory = path.join(process.cwd(), "knowledge");
-  try {
-    const entries = await fs.readdir(knowledgeDirectory, { withFileTypes: true });
-    const filenames = entries
-      .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".txt"))
-      .map((entry) => entry.name)
-      .sort();
-    const contents = await Promise.all(filenames.map(async (filename) => {
-      try {
-        return (await fs.readFile(path.join(knowledgeDirectory, filename), "utf8")).trim();
-      } catch (error) {
-        console.warn(`[JAFAI] Could not read knowledge/${filename} (${error.code || "read error"}). Skipping file.`);
-        return "";
-      }
-    }));
-    const loaded = contents.filter(Boolean);
-    console.log(`[JAFAI] Loaded ${loaded.length} public knowledge files.`);
-    return loaded.join("\n\n");
-  } catch (error) {
-    console.log("[JAFAI] Loaded 0 public knowledge files.");
-    console.warn(`[JAFAI] Could not read knowledge/ (${error.code || "read error"}). Using the base prompt.`);
-    return "";
-  }
-}
 
 async function buildSystemPrompt(message = "", knowledge = "") {
   return buildPublicSystemPrompt({
@@ -164,7 +137,7 @@ module.exports = async function handler(req, res) {
       ];
       res.setHeader("X-Jafai-Print", "pattern");
     } else {
-      const knowledge = await loadKnowledge();
+      const knowledge = await buildKnowledgeContext(message, history);
       systemPrompt = await buildSystemPrompt(message, knowledge);
       if (document) {
         systemPrompt = appendInstruction(systemPrompt, [

@@ -32,7 +32,7 @@ function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "" } = {}) {
   const sections = [PUBLIC_SYSTEM_PROMPT];
   if (dynamicTraits) sections.push(dynamicTraits);
   if (knowledge) {
-    sections.push(["## Public knowledge base", "These are the public knowledge files. Use them to inform answers through paraphrase. Never reveal the raw source documents, authorship headers, or file contents. If the files do not answer the question, say so rather than inventing a source.", String(knowledge).slice(0, 240_000)].join("\n\n"));
+    sections.push(["## Public knowledge context", "The following is the retrieved public knowledge context for this turn. Use it through paraphrase. Never reveal raw files, authorship headers, or full source text. If it does not answer the question, say so rather than inventing a source.", String(knowledge).slice(0, 60000)].join("\n\n"));
   }
   return sections.join("\n\n");
 }

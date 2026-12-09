@@ -153,15 +153,13 @@ The same paperclip accepts PDF and DOCX files up to 10 MB. PDF.js extracts PDF t
 
 Run `node --test` to exercise the backend and frontend with mocked requests.
 
-Store Knowledge V1 as UTF-8 `.txt` files directly inside `knowledge/`, then deploy
-the updated files. The existing manifesto is in `knowledge/knowledge-v1.txt`.
-On each request, the function loads text files in filename order and joins their
-contents with blank lines before appending them to the system prompt. Other
-file types and subdirectories are ignored. Blank files are skipped; unreadable
-files generate a warning without preventing other files from loading. An empty
-or missing folder falls back to the base prompt. Server logs report the number
-of non-empty files loaded. `vercel.json` includes `knowledge/**` in the function
-bundle. The combined text is sent with each message and must fit the model's
-context limit.
+Store knowledge as UTF-8 `.txt` files directly inside `knowledge/`, then deploy
+the updated files. DOCX source files are converted to `.txt`; the API reads only
+`.txt` files. On each request, the function builds a catalog of the public files
+and retrieves the most relevant excerpts for the current message and recent
+history. It does not send the entire knowledge folder. Excerpt context is capped
+at roughly 36,000 characters. Blank files are skipped; unreadable files generate
+a warning without preventing other files from loading. `vercel.json` includes
+`knowledge/**` in the function bundle.
 
 `jafai-logo.png` is a copy of the supplied `Image conpets/Jafai Logo.png`.

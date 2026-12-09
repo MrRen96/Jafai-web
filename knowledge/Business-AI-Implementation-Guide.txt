@@ -1,0 +1,573 @@
+JAFAI WORKSPACE
+
+Business AI
+
+Implementation Guide
+
+A plain-English playbook for decision-makers and junior engineers
+
+
+Most business AI projects do not fail because the model is weak. They fail because the process, data, cost, and controls were never designed. This guide is the design.
+
+It is written for the person who approves the budget and the person who ships the first version. It avoids vendor language and academic framing. Every section ends with a decision you can make or a check you can run.
+
+Inside: RAG, agents, prompts, the 15 building blocks, the Python and TypeScript stack, Azure in practice, a customer support build with citations, the Gartner failure pattern, a minimum checklist, and the learning path from hobbyist to professional.
+
+Version 1.0 | December 2026
+
+
+Contents
+
+01 What business AI actually is
+
+02 RAG, agents, or just a prompt
+
+03 The 15 building blocks at a glance
+
+04 The 15 building blocks in detail
+
+05 The stack: Python, TypeScript, orchestration, deployment
+
+06 What familiar with Azure means in practice
+
+07 A customer support AI with citations
+
+08 The Gartner warning and how to avoid it
+
+09 The minimum viable checklist
+
+10 What to learn first
+
+How to use this guide
+
+Read sections 1 and 2 before you approve a project. Read section 8 before you approve an agent. Use section 9 as a gate. If you are the engineer, read section 4 with the code open and section 10 as a study plan.
+
+The short version
+
+AI is software around a model, not a model with a chat box.
+
+Use a prompt for transformation, RAG for knowledge, an agent for action.
+
+Prove value on one process before expanding scope.
+
+Citations, permissions, evals, and cost controls are part of the product.
+
+
+1. What business AI actually is
+
+Business AI is a system that takes a repeated process, changes how the work is done, and produces a measurable result. The model is one component. The process, data, permissions, interface, and fallback are the rest.
+
+A chatbot is an interface. It is not a business system. A chat window that answers general questions has no access to your inventory, policies, customers, or approval rules. It can look impressive for five minutes and create no value for five months.
+
+The useful question is not “What can we do with AI?” It is “Which process costs too much, takes too long, or produces too many errors, and can a model improve one step of it?” A good first target is narrow, repeated, measurable, and currently done by people reading text or moving information between systems.
+
+Good first processes. Policy questions from staff, support answers from a knowledge base, invoice coding, contract review, ticket triage, proposal drafting, meeting notes into a CRM, and document intake. Each has a clear input, a clear output, and a person who owns the result.
+
+Bad first processes. Company-wide strategy, open-ended research, autonomous purchasing, anything that writes to a financial system without approval, and anything where a wrong answer is catastrophic and irreversible.
+
+Production AI has five properties a demo does not: a defined user, a defined input, a measurable output, a known failure path, and an owner. If any one is missing, the project is not ready, regardless of how good the model looks.
+
+The model is probabilistic. That does not make the system unreliable. It means the system must be designed around uncertainty: retrieve the right context, constrain the output, score the result, show the source, and fall back to a human when confidence is low. That is ordinary software engineering with one new component.
+
+The business case is a sentence, not a slide deck: “We will reduce the average policy answer from 18 minutes to 6 minutes for 40 support staff, with a cited source on every answer.” If you cannot write that sentence, you are not ready to build.
+
+2. RAG, agents, or just a prompt
+
+There are three basic patterns. They differ in what the model is allowed to see and do. Pick the smallest pattern that solves the process.
+
+The prompt
+
+A prompt is one model call with instructions and the text you provide. It can rewrite, summarize, classify, extract, translate, or draft. It has no company knowledge unless you paste it into the request. It takes no action.
+
+Use it when. The task is language transformation, the input is already in front of the model, and a wrong draft is cheap to correct. Examples: turn a meeting transcript into actions, rewrite a customer email, classify a complaint, extract fields from an email.
+
+Failure mode. The model fills gaps with plausible general knowledge. A prompt-only policy assistant will invent a policy because it has never seen yours. There is no citation because there is no source.
+
+RAG
+
+RAG means retrieval-augmented generation. The system searches a company document index, selects the most relevant passages, and puts those passages into the prompt. The model answers from the passages and can cite them. The retrieval layer is what makes the answer company-specific.
+
+Use it when. The answer lives in documents that change: policies, procedures, contracts, manuals, product documentation, support articles. The user needs a source, not just an answer. The volume of documents is too large to paste into a prompt.
+
+Failure mode. Retrieval returns a plausible but wrong section, an old version, or a section the user is not allowed to see. The model then writes a confident answer with no useful citation. RAG is only as good as the index and the permissions around it.
+
+Agents
+
+An agent is a model that chooses tools and calls them in a loop. It can look up a ticket, check inventory, create a refund, schedule a meeting, or update a CRM. The model decides the next action based on the result of the previous one.
+
+Use it when. The task requires multiple steps across systems, the path is not fixed, and the actions are reversible or supervised. Examples: investigate a failed order across billing and fulfillment, prepare a quote from a CRM and a pricing service, triage and route a support ticket.
+
+Failure mode. The agent calls the wrong tool, loops, spends money on repeated model calls, takes an action it cannot undo, or uses credentials that are too broad. Most agent failures are design failures, not model failures.
+
+How to choose
+
+If the work is...
+
+Start with...
+
+Because
+
+Rewriting, extracting, classifying, summarizing
+
+Prompt
+
+No company data or action is needed.
+
+Answering from company documents, with sources
+
+RAG
+
+The model needs current, permissioned context.
+
+Taking a multi-step action across systems
+
+Agent, or a workflow with tool calls
+
+The model must react to intermediate results.
+
+High-stakes, irreversible, or regulated action
+
+Deterministic workflow plus human approval
+
+The model can advise; it should not be the final authority.
+
+
+The choice depends on four things: how current the knowledge must be, how reversible the action is, how much a mistake costs, and whether the path can be written down in advance. If the path can be written down, use a workflow. An agent is for open-ended tool selection, not for avoiding process design.
+
+Start with a prompt. Add retrieval when the answer needs company knowledge. Add tools when the answer needs an action. Add autonomy only after you have traces, evals, and a kill switch. Most teams that start with agents end up rebuilding a workflow behind the agent.
+
+3. The 15 building blocks at a glance
+
+A production system is assembled from a small number of blocks. You do not need all fifteen on day one. You need to know which ones your use case depends on, and which ones you are pretending not to need.
+
+Block
+
+What it does
+
+Where it sits
+
+RAG
+
+Grounds answers in retrieved company text
+
+Application and retrieval
+
+Embeddings
+
+Turns text into vectors so similar meaning is searchable
+
+Retrieval
+
+Vector database
+
+Stores and searches vectors with metadata
+
+Data
+
+Chunking
+
+Splits documents into retrievable passages
+
+Data and ingestion
+
+LLM APIs
+
+Gives the application access to a model
+
+Model access
+
+Prompt engineering
+
+Controls instructions, context, format, and refusal rules
+
+Application
+
+Agents and tool calling
+
+Lets the model invoke functions and systems
+
+Orchestration
+
+Evals
+
+Measures quality, cost, and regressions
+
+Quality
+
+Observability
+
+Traces requests, prompts, outputs, latency, and spend
+
+Operations
+
+SQL
+
+Queries structured business data exactly
+
+Data
+
+Python
+
+Runs backend, ingestion, evaluation, and glue code
+
+Backend
+
+TypeScript
+
+Builds the user interface and streaming experience
+
+Frontend
+
+.NET
+
+Integrates with Microsoft enterprise systems
+
+Enterprise integration
+
+Docker
+
+Packages the application for repeatable deployment
+
+Deployment
+
+Security
+
+Controls identity, access, secrets, data boundaries, and actions
+
+Cross-cutting
+
+
+The table is a map, not a maturity model. A small RAG system can ship with RAG, embeddings, a vector store, chunking, an LLM API, prompts, evals, observability, Python, TypeScript, Docker, and security. It does not need agents, SQL, or .NET on day one.
+
+4. The 15 building blocks in detail
+
+Each block below follows the same shape: what it is, the business problem it solves, and the failure mode when it is done badly. Read the failure mode first if you are auditing an existing project.
+
+4.1 RAG
+
+What it is. RAG means retrieval-augmented generation. The application searches company documents for relevant passages, inserts those passages into the model prompt, and asks the model to answer from them, with citations.
+
+Business problem. It solves answers that must come from current company knowledge rather than the model's general training. It is the right block for policy, procedure, contract, and support-content questions.
+
+Failure mode. Retrieval returns a plausible but irrelevant passage, the model ignores the passage and answers from memory, or the index contains an old policy. The answer looks authoritative and is wrong.
+
+4.2 Embeddings
+
+What it is. An embedding is a list of numbers that represents the meaning of a piece of text. Texts with similar meaning get similar numbers, so the system can find a passage even when the user uses different words.
+
+Business problem. It solves semantic search. Keyword search fails when a customer says “time off” and the policy says “leave entitlement.” Embeddings bridge that vocabulary gap.
+
+Failure mode. A general-purpose embedding model is used on specialist language without testing. Chunks are badly formed, so the vector represents a fragment. The index is not rebuilt when the embedding model changes.
+
+4.3 Vector databases
+
+What it is. A vector database stores embeddings and returns the closest matches for a query. Chroma is a good local or small-team option. SQLite with a vector extension is enough for a modest document set. Azure AI Search is a managed option with hybrid search, filters, and enterprise security.
+
+Business problem. It solves fast similarity search over thousands or millions of passages, with metadata filters such as tenant, department, document type, and effective date.
+
+Failure mode. The team chooses a large distributed system for fifty documents. Or it filters by permission after retrieval, which leaks snippets. Or the index goes stale and nobody notices. The database is not the hard part; the metadata and refresh process are.
+
+4.4 Chunking
+
+What it is. Chunking splits documents into passages small enough to retrieve precisely and large enough to contain a complete answer. Good chunking follows headings, sections, and paragraphs, with a modest overlap.
+
+Business problem. It solves the fit between a limited model context and the need for a precise source. A policy answer often lives in one section, not in a whole manual.
+
+Failure mode. Chunks cut a table in half, split a condition from its exception, or repeat the same header on every page. Chunks are too large, so retrieval returns a haystack. Or there is no title, section, date, or permission metadata, so the answer cannot be cited or filtered.
+
+4.5 LLM APIs
+
+What it is. An LLM API sends messages to a hosted or local model and returns text. Azure OpenAI, DeepSeek, Anthropic, and a local llama.cpp server all expose a similar request shape.
+
+Business problem. It gives the application language ability without training a model. The business problem is usually reading, writing, classifying, or extracting at a volume people cannot sustain.
+
+Failure mode. There is no timeout, retry, or token cap. API keys sit in the frontend. Data is sent to a vendor that has not passed security review. A model version changes and quality moves without a regression test. Cost per request is not measured.
+
+4.6 Prompt engineering
+
+What it is. Prompt engineering is the design of instructions, examples, context, output format, and refusal rules. It is configuration, not magic, and it should be versioned like code.
+
+Business problem. It solves consistency. The same input should produce the same shape of answer, in the right voice, with the right fields, and with a clear refusal when the source does not support an answer.
+
+Failure mode. The prompt is a vague paragraph with conflicting rules. There are no examples of a good answer. The output is prose when the system needs JSON. Nobody tests the prompt against real cases, so a small edit silently breaks the format.
+
+4.7 Agents and tool calling
+
+What it is. Tool calling lets the model request a function with structured arguments. An agent is a loop that lets the model choose the next tool based on the result. The application executes the tool; the model does not get direct database access.
+
+Business problem. It solves multi-step work across systems: look up an order, check a policy, calculate a refund, create a case, and report the outcome.
+
+Failure mode. The model chooses the wrong tool, repeats a step, or loops until the budget is gone. Credentials are broader than the task. A write action has no approval and no undo. There is no trace of which tool ran with which arguments.
+
+4.8 Evals
+
+What it is. An eval is a test set of real questions with expected answers, expected citations, or a scoring rubric. It runs on every prompt, model, or retrieval change.
+
+Business problem. It solves the question “Did this change make the system better or worse?” Without it, every improvement is a demo and every regression is discovered by a customer.
+
+Failure mode. The team evaluates only happy-path questions written by the engineers. There is no golden set, no citation check, no cost or latency check, and no regression run before release. Eval questions leak into the prompt and inflate the score.
+
+4.9 Observability
+
+What it is. Observability means a trace for every request: user, session, retrieved document IDs, prompt version, model version, output, latency, token count, cost, and feedback.
+
+Business problem. It solves debugging and accountability. When an answer is wrong, you can see whether retrieval missed, the model ignored the source, or the source itself was stale.
+
+Failure mode. There is no request ID, so a user complaint cannot be reproduced. Prompts and responses are not logged, or they are logged with personal data in plain text. Cost and latency are invisible until the bill arrives.
+
+4.10 SQL
+
+What it is. SQL queries structured data: counts, joins, totals, status, dates, and exact records. It is not a replacement for document retrieval. It is how you answer questions that have a precise numeric or relational answer.
+
+Business problem. It solves questions such as “How many open tickets by region?” or “Which invoices are over 30 days?” A language model should not guess these numbers from prose.
+
+Failure mode. The model writes unsafe or incorrect SQL. The database user has write access. The schema is not given to the model, so it invents columns. There is no row limit, no tenant filter, and no query review.
+
+4.11 Python
+
+What it is. Python is the working language for ingestion, retrieval, evaluation, backend APIs, and data cleanup. It has the strongest library ecosystem for document processing and model integration.
+
+Business problem. It solves the glue problem: connect a document store, an embedding model, a vector index, an LLM API, a database, and an evaluation script without rebuilding each part.
+
+Failure mode. A notebook becomes production. There are no tests, no type hints, no dependency pinning, and no separation between ingestion and serving. One person's local environment becomes the deployment contract.
+
+4.12 TypeScript
+
+What it is. TypeScript builds the user interface: the chat, upload flow, citation panel, streaming states, error states, and feedback controls. It also provides type safety across the API boundary.
+
+Business problem. It solves the last mile. A correct backend is useless if the user cannot see the source, retry a failure, or tell whether the answer is still loading.
+
+Failure mode. The UI renders model output as raw HTML and creates an injection risk. There is no loading, empty, or error state. Citations are hidden, so the user cannot verify the answer. The frontend calls the model directly and exposes the API key.
+
+4.13 .NET
+
+What it is. .NET is the integration layer in many Microsoft shops. It hosts APIs, connects to Active Directory, wraps internal services, and runs background jobs.
+
+Business problem. It solves enterprise integration: authentication, existing APIs, message queues, Windows services, and Azure-native hosting.
+
+Failure mode. Business logic is duplicated between Python and .NET. Async calls are blocked. Secrets are in configuration files. The API has no versioning, so the Python service and the .NET service drift apart.
+
+4.14 Docker
+
+What it is. Docker packages the application, its runtime, and its dependencies into an image. The same image runs on a laptop, a test server, and production.
+
+Business problem. It solves environment drift. “It works on my machine” stops being a deployment strategy.
+
+Failure mode. Secrets are baked into the image. The image is huge and slow to deploy. There is no health check, no non-root user, and no pinned base image. GPU drivers and local model files are assumed rather than mounted.
+
+4.15 Security
+
+What it is. Security covers identity, authorization, secrets, data classification, tenant isolation, prompt injection, audit logs, and the permission model for tools. It is not a final checklist; it is a design constraint.
+
+Business problem. It protects the business from data leakage, unauthorized actions, and silent misuse. In a RAG system, the scariest failure is not a wrong answer. It is the right answer shown to the wrong person.
+
+Failure mode. A single service account can read every document. Authorization is applied after retrieval. API keys are in code. Prompt injection convinces the model to reveal its instructions or call a tool. There is no audit trail and no kill switch.
+
+5. The stack: Python, TypeScript, orchestration, deployment
+
+Use a boring stack. The model is the new part; everything around it should be familiar to a normal engineering team.
+
+Layer
+
+Default choice
+
+Job
+
+Frontend
+
+TypeScript with React or Next.js
+
+Chat, upload, citations, streaming, errors, feedback
+
+Backend
+
+Python with FastAPI
+
+Auth, retrieval, prompt assembly, model calls, logging
+
+Orchestration
+
+Plain Python service or a small state machine
+
+Explicit steps, retries, timeouts, human approval
+
+Retrieval
+
+Azure AI Search, PostgreSQL, SQLite, or Chroma
+
+Hybrid search, metadata filters, permission filters
+
+Data
+
+Object storage plus SQL
+
+Source documents, extracted text, chunks, eval sets, audit logs
+
+Deployment
+
+Docker on Azure Container Apps or App Service
+
+Repeatable release, health checks, scaling, secrets
+
+
+The orchestration layer should be code you can read. A framework is acceptable when it removes real work, but do not let a framework hide the state of a request. You need to know which step failed, what it cost, and what the model saw.
+
+Ingestion is a pipeline, not a button. Upload, virus scan, extract, clean, classify, chunk, embed, index, and record the version. Run it in a queue, not in the request path. A failed ingestion must be visible and retryable.
+
+Serving is a straight line. Authenticate, authorize, retrieve, filter, assemble the prompt, call the model, validate the output, attach citations, log the trace, return. Keep the line short enough to debug.
+
+Deployment is ordinary. Build one image, promote it through dev, staging, and production, run migrations separately, and keep secrets in a managed vault. Do not rebuild a different artifact for production.
+
+6. What familiar with Azure means in practice
+
+“Familiar with Azure” does not mean you have clicked through the portal. It means you can build, secure, monitor, and cost a small production system on it.
+
+Azure AI Search
+
+You should know how to create an index with fields, keys, and vector settings. You should know the difference between keyword search, vector search, hybrid search, and semantic ranking. You should be able to add filters for tenant, department, document type, and effective date.
+
+You should also know the security model: managed identity, role-based access, private endpoints, and how document-level permissions are enforced before results reach the model. Search is not just a relevance problem; it is an access-control problem.
+
+Azure OpenAI
+
+You should know how to create a deployment, choose a model and version, set quotas, and use managed identity instead of keys where possible. You should know what content filtering does and where it can block a legitimate answer.
+
+You should know how to monitor tokens, latency, throttling, and cost. You should know how to keep traffic on a private endpoint and how to rotate credentials. A working demo that uses a personal API key is not production experience.
+
+Azure AI Foundry
+
+Foundry is the workspace for models, projects, evaluation, and deployment. You should be able to create a project, connect a model, run an evaluation, compare outputs, and deploy an endpoint. It is not a substitute for application design. It is a place to test and operate the model layer.
+
+The practical test is simple: can you stand up a RAG service on Azure AI Search plus Azure OpenAI, put it behind Entra ID, send traces to Application Insights, cap the monthly spend, and explain what happens when the model is unavailable? If yes, you are familiar enough to build. If no, the portal tour did not teach you the job.
+
+7. A customer support AI with citations
+
+This is a concrete build. It is deliberately narrow: answer staff questions from company policy documents, with citations, and refuse when the answer is not in the source.
+
+The situation
+
+A support team of 40 people handles 1,200 policy questions a week. The policies live in 600 documents across a shared drive and an intranet. The average search takes 12 minutes, and different agents give different answers. The goal is a 30 percent reduction in search time and a citation on every answer.
+
+The build
+
+Ingestion. Extract text from PDF, DOCX, and HTML. Remove headers, footers, and navigation. Split by heading into chunks of roughly 500 to 800 tokens with a 10 to 15 percent overlap. Store title, section, source URL, effective date, owner, and access group with every chunk. Embed the chunks and write them to a hybrid index.
+
+Retrieval. At question time, authenticate the agent, read their department and region, and filter the index by access group and effective date. Run hybrid search, take the top 20 candidates, rerank them, and keep the best 6 to 8. Never send the whole document.
+
+Answer. The prompt says: answer only from the excerpts; cite the document title and section after each claim; if the excerpts do not contain the answer, say so and offer the policy owner; do not interpret law or give HR advice beyond the text. The output is a short answer plus a source list.
+
+Interface. Show the answer, then the citations as clickable cards with title, section, and last updated date. Add a “not helpful” button and a “request a policy review” action. The citation is not decoration; it is how the agent verifies the answer.
+
+Operations. Log every request with retrieved IDs, model version, prompt version, latency, tokens, cost, and user feedback. Run a 200-question eval set weekly. Track answer accuracy, citation correctness, abstention rate, search time, and cost per answer.
+
+What a good answer looks like
+
+“Employees can carry over up to 5 days of unused annual leave into the next year. Carry-over must be approved by the line manager before 31 January. [HR Leave Policy, section 3.2, updated 12 August 2026]”
+
+The citation does three things: it lets the agent check the source, it makes the answer auditable, and it tells the system which document version was used. A RAG system without citations is a rumor engine with a nice interface.
+
+Guardrails and rollout
+
+Answer only from retrieved passages. If the top score is below threshold, abstain.
+
+Never expose a document the user cannot open directly.
+
+Do not let the model give legal, medical, or HR advice beyond the policy text.
+
+Start read-only. Add actions such as opening a ticket only after the answer path is stable.
+
+Pilot with 10 agents for two weeks. Expand to 50 only if citation correctness is above 95 percent.
+
+8. The Gartner warning and how to avoid it
+
+Gartner has warned that more than 40 percent of agentic AI projects will be canceled by the end of 2027. The reasons are cost, unclear value, and weak risk controls, not model capability. That is the correct warning to take seriously.
+
+The model is rarely the reason an agent project dies. The project dies because nobody defined the process, nobody measured the baseline, the agent was given too much authority, or the cost per completed task was higher than the labor it replaced.
+
+The seven failure patterns
+
+No baseline. The team cannot say what the process costs today, so it cannot prove the agent improved it.
+
+Scope too broad. The agent is asked to handle every support case instead of one bounded category.
+
+No unit economics. Inference, infrastructure, review, and maintenance are not counted against the saved time.
+
+No risk controls. The agent can write, refund, or delete without approval, undo, or a kill switch.
+
+No eval gate. The pilot is judged on a curated demo, not a representative test set.
+
+Pilot purgatory. There is no production owner, no support model, and no plan for the second month.
+
+Vendor-led design. The process is shaped around the product demo instead of the work.
+
+The value test
+
+Use a simple formula before you build: value equals time saved per task, multiplied by task volume, multiplied by loaded labor cost, minus inference cost, infrastructure cost, review cost, and maintenance. If the result is not positive at the pilot volume, the project is not a business case. It is a demo.
+
+Use an autonomy ladder. Level one is read-only: the model answers and cites. Level two is suggest: the model proposes an action, a human approves. Level three is act with approval: the model prepares the action and a human clicks once. Level four is autonomous action with audit and rollback. Most business value is captured at levels one and two. Level four is for low-risk, reversible tasks with strong monitoring.
+
+Set kill criteria before the pilot: maximum cost per task, minimum accuracy, maximum unsafe-action rate, and a named owner. If the pilot misses two of them for two consecutive weeks, stop. A stopped pilot that protects the business is a successful decision, not a failed project.
+
+9. The minimum viable checklist
+
+Do not start until you can answer these questions. If you cannot answer one, that is the next task, not a reason to skip it.
+
+• A named executive owner and a named process owner.
+
+• One process, one user group, one measurable output.
+
+• A baseline: current time, cost, error rate, or volume.
+
+• Access to the real documents, with permission to use them.
+
+• A data classification: public, internal, confidential, restricted.
+
+• A security review covering identity, secrets, retention, and vendor data handling.
+
+• A representative test set of 50 to 200 real questions, with expected answers and sources.
+
+• A cost cap and a unit-economics estimate per task.
+
+• A fallback: human review, a deterministic path, or a clear refusal.
+
+• A deployment path, an on-call owner, and a kill switch.
+
+
+The minimum team is one backend engineer, one frontend engineer or product engineer, a subject-matter expert who can label answers, and someone from security. The minimum data is enough real questions to measure quality and enough documents to cover the common cases. The minimum control is a read-only first release.
+
+If the process has no owner, do not build. If the documents are not accessible or not trustworthy, do not build. If the only success metric is “it feels smart,” do not build.
+
+10. What to learn first
+
+The fastest path from hobbyist to professional is not a tour of every framework. It is the ability to ship one small system that a real user can trust.
+
+The 90-day path
+
+Weeks 1 to 3: Python, SQL, HTTP APIs, JSON, Git, and the command line. Build a script that reads documents, extracts text, and writes a clean file.
+
+Weeks 4 to 6: one model API, prompting, structured output, retries, timeouts, and cost tracking. Build a classifier or extractor with a small test set.
+
+Weeks 7 to 9: RAG end to end. Ingest documents, chunk them, embed them, store them, retrieve them, answer with citations, and evaluate retrieval and answer quality.
+
+Weeks 10 to 12: a TypeScript interface, streaming, citations, error states, Docker, and a cloud deployment. Put it in front of five users and measure one metric.
+
+The three portfolio projects
+
+A policy assistant with citations, an eval set, and an abstention path.
+
+A support triage tool that classifies, routes, and measures accuracy against a labeled set.
+
+A document ingestion pipeline with chunk-level metadata, reindexing, and a cost report.
+
+What not to learn first
+
+Do not start with fine-tuning. Do not start with multi-agent frameworks. Do not start with Kubernetes, a vector-database bake-off, or a custom model. Those are optimizations for problems you do not have yet.
+
+Learn evals earlier than feels comfortable. The engineers who can measure quality, cost, and failure modes are the ones who get trusted with production systems. Prompt tricks are easy to copy. Judgment about what to build, what to measure, and what not to automate is the career skill.
+
+The professional standard is simple: a real user, a real process, a measured result, a source, a fallback, and an owner. Everything else is tooling.
+
+
+A final rule
+
+Build the smallest system that solves one process, prove it with a baseline and an eval, and keep the human in the loop until the evidence says otherwise. That is not a cautious approach. It is the fastest way to get to a system that survives contact with the business.
