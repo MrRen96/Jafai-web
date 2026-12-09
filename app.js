@@ -880,6 +880,18 @@ function appendImage(body, image) {
   body.append(preview);
 }
 
+function renderAssistantBody(body, content) {
+  const renderer = window.JafMarkdown;
+  if (renderer && typeof renderer.renderMarkdown === "function") {
+    body.classList.add("message-body--markdown");
+    body.innerHTML = renderer.renderMarkdown(content);
+    return true;
+  }
+  body.classList?.remove?.("message-body--markdown");
+  if (!body.textContent) body.textContent = content;
+  return false;
+}
+
 function appendDocument(body, attachment) {
   const note = document.createElement("p");
   note.className = "message-context";
@@ -905,7 +917,8 @@ function appendMessage(author, content, timestamp = new Date().toISOString(), da
 
   const body = document.createElement("div");
   body.className = "message-body";
-  body.textContent = content;
+  if (author === "JAFAI" && content) renderAssistantBody(body, content);
+  else body.textContent = content;
   message.append(meta, body);
   addMessageActions(message, body, data);
   messages.append(message);
@@ -1068,6 +1081,7 @@ async function sendMessage(text, image, editedMessage = null) {
     });
     if (currentRequest === request) {
       assistantMessage.status = "complete";
+      renderAssistantBody(replyBody, assistantMessage.content);
       if (printMode && assistantMessage.content.trim()) {
         printDocument(
           assistantMessage.content,

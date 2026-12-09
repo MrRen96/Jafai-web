@@ -126,6 +126,7 @@ The public backend now uses the same reasoning and voice rules as Jafai Desktop,
 - `Pattern Protocol` uses the last N messages and sends a transcript-only prompt. It does not send the raw command.
 - A PDF request produces Clean Markdown and opens the browser print dialog. The browser handles Save as PDF; Vercel does not write a file.
 - The UI stays the existing one-chat surface. PDF and Pattern Protocol are commands, not new cards or buttons.
+- Assistant messages use the same safe Markdown renderer as Desktop for bold labels, hyphen bullets, numbered lists, code blocks, and short subheadings.
 
 The backend still uses DeepSeek Flash, SSE streaming, the existing request validation, and the same `DEEPSEEK_API_KEY` environment variable.
 

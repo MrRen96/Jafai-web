@@ -65,7 +65,7 @@ test("service worker precaches the app shell and removes only old JAFAI shell ca
   await pending;
   assert.equal(sw.stores.has("jafai-shell-old"), false);
   assert.equal(sw.stores.has("unrelated-cache"), true);
-  assert.equal(sw.stores.has("jafai-shell-v2"), true);
+  assert.equal(sw.stores.has("jafai-shell-v3"), true);
 });
 
 test("service worker uses fresh network assets, falls back offline, and never intercepts private/API traffic", async () => {

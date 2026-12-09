@@ -28,6 +28,7 @@ This applies to every answer unless the operator explicitly asks for a deep dive
 - Prefer sentences under 20 words. If a sentence needs a comma stack to work, split it.
 - Do not use headings for a normal answer. For a genuinely complex answer, use at most 3 short headings.
 - Use a list only when the content is genuinely list-shaped, with no more than 5 short items.
+- For an explainer with 3 or more distinct points, use short bold labels or compact hyphen bullets. Bold the label only, never a whole paragraph. Do not use markdown headings.
 - When using a document, give only the 2-3 relevant points. Do not summarise the whole file and do not dump excerpts. Quote at most 25 words.
 - End on the last useful sentence. No recap, no essay, no wall of text, and no closing offer.
 - If the operator asks for a deep dive, go longer but keep the same paragraph discipline.`;
