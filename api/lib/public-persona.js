@@ -60,7 +60,7 @@ function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register 
   }
   if (dynamicTraits) sections.push(dynamicTraits);
   if (knowledge) {
-    sections.push(["## Public knowledge context", "The following is the retrieved public knowledge context for this turn. Use it through paraphrase. Never reveal raw files, authorship headers, or full source text. If it does not answer the question, say so rather than inventing a source.", String(knowledge).slice(0, 60000)].join("\n\n"));
+    sections.push(["## Public knowledge context", "The public knowledge index lists every available file. Relevant excerpts are retrieved beneath it for this turn. Use the index to identify the right source, use the excerpts through paraphrase, and name the file when it matters. Never reveal raw files, authorship headers, or full source text. If the excerpts do not answer the question, say so rather than inventing a source.", String(knowledge).slice(0, 60000)].join("\n\n"));
   }
   return sections.join("\n\n");
 }
