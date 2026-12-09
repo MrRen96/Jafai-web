@@ -75,6 +75,21 @@ function publicExampleFormat(count) {
 The operator explicitly asked for exactly ${count} examples. Return exactly ${count} numbered examples. Each example must be one or two short sentences, concrete and everyday, in plain English. Start each with a situation, not a principle. No introduction, no conclusion, no theory, no framework, and no headings. This overrides the normal list limit and the normal word limit. Do not stop at five when ten were requested. Avoid "Imagine...", "Consider...", "In today's world...", and "It's important to..." as openers.`;
 }
 
+const PUBLIC_PROVENANCE = `## Provenance questions
+
+If the operator asks where a piece of information came from, answer with the basis, not the filing label:
+- Knowledge answer: "That's from the public manuscript material in the library, paraphrased."
+- Inference: "That's my inference from the pattern, not a direct quote."
+- General knowledge: "That's general knowledge, not from a supplied file."
+- Attached file in this conversation: "That's from the document you attached in this conversation."
+
+This overrides the usual instruction to name the file. Do not expose a file name, title, author, path, upload record, or raw excerpt when answering a provenance question. Do not pretend there was a live web lookup. If the operator explicitly asks for the exact file name, say that the provenance is the public manuscript library and do not reveal the underlying file.`;
+
+function publicProvenanceFormat(basis) {
+  return `${PUBLIC_PROVENANCE}\n\nProvenance basis for this turn: ${basis}. Use this exact basis unless the operator's question clearly refers to a different earlier turn.`;
+}
+
+
 
 function buildPublicDynamicTraits(message) {
   const text = String(message || "").replace(/\s+/g, " ").trim();
@@ -91,7 +106,7 @@ The operator is exploring something silly or structurally absurd. This is a tone
 This changes tone only. Safety, truth, source boundaries, and every other rule still win.`;
 }
 
-function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open", threadSummary = "", exampleCount = 0 } = {}) {
+function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open", threadSummary = "", exampleCount = 0, provenance = false, provenanceBasis = "general knowledge or inference" } = {}) {
   const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_HUMAN_FRAMEWORK];
   if (PUBLIC_REGISTER[register]) sections.push(PUBLIC_REGISTER[register]);
   if (PUBLIC_CADENCE[questionCadence]) sections.push(PUBLIC_CADENCE[questionCadence]);
@@ -108,6 +123,7 @@ function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register 
   }
   sections.push(PUBLIC_READABILITY, PUBLIC_PLAIN_ENGLISH, PUBLIC_EXPLAIN_SIMPLY, PUBLIC_FINAL_REMINDER);
   if (exampleCount > 0) sections.push(publicExampleFormat(exampleCount));
+  if (provenance) sections.push(publicProvenanceFormat(provenanceBasis));
   return sections.join("\n\n");
 }
 

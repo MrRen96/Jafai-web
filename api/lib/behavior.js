@@ -31,4 +31,8 @@ function requestedExampleCount(message) {
   return 0;
 }
 
-module.exports = { questionCadenceFor, chooseRegister, requestedExampleCount };
+function isProvenanceQuestion(message) {
+  return /\b(?:where\s+(?:did|does|do)\s+(?:this|that|it|you)\s+(?:come|get)|where\s+(?:the\s+)?(?:information|info|data|this|that|it)\s+(?:came|comes|is)\s+from|where\s+(?:is|was)\s+(?:this|that|it)\s+from|what(?:'s|\s+is)\s+your\s+source|source\s+of\s+(?:this|that|the information)|how\s+do\s+you\s+know\s+(?:this|that)|what\s+are\s+you\s+basing\s+(?:this|that)\s+on)\b/i.test(String(message || ""));
+}
+
+module.exports = { questionCadenceFor, chooseRegister, requestedExampleCount, isProvenanceQuestion };

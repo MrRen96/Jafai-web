@@ -355,6 +355,31 @@ test("ten-example requests force an explicit numbered example format", async (t)
   assert.equal(sent.max_tokens, 1100);
 });
 
+test("provenance questions state the basis without exposing the file", async (t) => {
+  const originalKey = process.env.DEEPSEEK_API_KEY;
+  t.after(() => {
+    if (originalKey === undefined) delete process.env.DEEPSEEK_API_KEY;
+    else process.env.DEEPSEEK_API_KEY = originalKey;
+  });
+  process.env.DEEPSEEK_API_KEY = "test-secret";
+  t.mock.method(fs.promises, "readdir", async () => []);
+  t.mock.method(console, "log", () => {});
+  let sent;
+  t.mock.method(global, "fetch", async (_url, options) => {
+    sent = JSON.parse(options.body);
+    return sseResponse("That's my inference from the pattern, not a direct quote.");
+  });
+  const res = response();
+  await handler({
+    method: "POST",
+    body: { message: "Tell me where the information came from without telling me where it came from" },
+  }, res);
+  assert.equal(res.code, 200);
+  assert.match(sent.messages[0].content, /## Provenance questions/);
+  assert.match(sent.messages[0].content, /Provenance basis for this turn: general knowledge or inference/);
+  assert.match(sent.messages[0].content, /Do not expose a file name/);
+});
+
 function frontend(fetchMock, options = {}) {
   const downloads = [];
   const blobs = [];

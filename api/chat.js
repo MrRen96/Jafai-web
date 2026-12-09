@@ -5,7 +5,7 @@ const { pipeline } = require("node:stream/promises");
 
 const { buildPublicSystemPrompt, buildPublicDynamicTraits } = require("./lib/public-persona");
 const { buildKnowledgeContext } = require("./lib/knowledge");
-const { questionCadenceFor, chooseRegister, requestedExampleCount } = require("./lib/behavior");
+const { questionCadenceFor, chooseRegister, requestedExampleCount, isProvenanceQuestion } = require("./lib/behavior");
 const { buildThreadSummary } = require("./lib/thread-summary");
 const {
   inferIntent,
@@ -26,7 +26,7 @@ const {
   buildPatternProtocolPrompt,
 } = require("./lib/pattern");
 
-async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open", threadSummary = "", exampleCount = 0 } = {}) {
+async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open", threadSummary = "", exampleCount = 0, provenance = false, provenanceBasis = "general knowledge or inference" } = {}) {
   return buildPublicSystemPrompt({
     knowledge,
     dynamicTraits: buildPublicDynamicTraits(message),
@@ -34,6 +34,8 @@ async function buildSystemPrompt(message = "", knowledge = "", { register = "def
     questionCadence,
     threadSummary,
     exampleCount,
+    provenance,
+    provenanceBasis,
   });
 }
 
@@ -147,6 +149,12 @@ module.exports = async function handler(req, res) {
       const knowledge = await buildKnowledgeContext(message, history);
       const questionCadence = pdfMode || clarification ? "rest" : turnHandoff ? "open" : questionCadenceFor(history);
       exampleCount = pattern || pdfMode ? 0 : requestedExampleCount(message);
+      const provenance = !pattern && !pdfMode && isProvenanceQuestion(message);
+      const provenanceBasis = document
+        ? "the document attached in this conversation"
+        : /## Relevant public excerpts/.test(knowledge)
+          ? "the public manuscript material in the library"
+          : "general knowledge or inference";
       const summarized = history.length > 24 ? history.slice(0, -12) : [];
       const threadSummary = summarized.length ? buildThreadSummary(summarized) : "";
       const recentHistory = summarized.length ? history.slice(-12) : history;
@@ -155,6 +163,8 @@ module.exports = async function handler(req, res) {
         questionCadence,
         threadSummary,
         exampleCount,
+        provenance,
+        provenanceBasis,
       });
       if (document) {
         systemPrompt = appendInstruction(systemPrompt, [

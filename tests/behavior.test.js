@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const { buildPublicSystemPrompt } = require("../api/lib/public-persona");
-const { questionCadenceFor, chooseRegister, requestedExampleCount } = require("../api/lib/behavior");
+const { questionCadenceFor, chooseRegister, requestedExampleCount, isProvenanceQuestion } = require("../api/lib/behavior");
 const { buildThreadSummary } = require("../api/lib/thread-summary");
 const { parsePatternProtocol, formatPatternTranscript } = require("../api/lib/pattern");
 const { isPdfRequest, isAnswerHandoff, isClarificationRequest } = require("../api/lib/intent");
@@ -48,6 +48,9 @@ test("cadence, register, and thread summary preserve the Desktop rhythm", () => 
   assert.equal(chooseRegister("What does the manuscript say about the pattern?", [], ""), "precise");
   assert.equal(requestedExampleCount("Give me 10 examples in plain English"), 10);
   assert.equal(requestedExampleCount("Give me an example"), 1);
+  assert.equal(isProvenanceQuestion("Tell me where the information came from without telling me where it came from"), true);
+  assert.equal(isProvenanceQuestion("Where did you get that?"), true);
+  assert.equal(isProvenanceQuestion("Tell me about the manuscript"), false);
   const summary = buildThreadSummary([
     { role: "user", content: "We need a plan?" },
     { role: "assistant", content: "We agreed to keep the local model." },
@@ -57,11 +60,13 @@ test("cadence, register, and thread summary preserve the Desktop rhythm", () => 
 });
 
 test("public prompt keeps the deeper Desktop reasoning sections", () => {
-  const prompt = buildPublicSystemPrompt({ exampleCount: 10 });
+  const prompt = buildPublicSystemPrompt({ exampleCount: 10, provenance: true });
   assert.match(prompt, /## Public readability contract/);
   assert.match(prompt, /2-4 short paragraphs/);
   assert.match(prompt, /## Requested examples/);
   assert.match(prompt, /exactly 10 numbered examples/);
+  assert.match(prompt, /## Provenance questions/);
+  assert.match(prompt, /Do not expose a file name/);
   assert.match(prompt, /## The Workshop/);
   assert.match(prompt, /## Breakthrough partner/);
   assert.match(prompt, /## Cross-referencing/);
