@@ -292,6 +292,45 @@ test("PDF requests carry the document instruction and mark the print action", as
   assert.equal(sent.messages.at(-1).content, "Make a PDF called Field Notes");
 });
 
+test("attached document text is passed as untrusted context and invalid documents are rejected", async (t) => {
+  const originalKey = process.env.DEEPSEEK_API_KEY;
+  t.after(() => {
+    if (originalKey === undefined) delete process.env.DEEPSEEK_API_KEY;
+    else process.env.DEEPSEEK_API_KEY = originalKey;
+  });
+  process.env.DEEPSEEK_API_KEY = "test-secret";
+  t.mock.method(fs.promises, "readdir", async () => []);
+  t.mock.method(console, "log", () => {});
+  let sent;
+  t.mock.method(global, "fetch", async (_url, options) => {
+    sent = JSON.parse(options.body);
+    return sseResponse("Read.");
+  });
+  const document = {
+    name: "Field Notes.pdf",
+    kind: "PDF",
+    text: "DOCUMENT_SENTINEL_4821: the material.",
+  };
+  const res = response();
+  await handler({ method: "POST", body: { message: "What does this say?", document } }, res);
+  assert.equal(res.code, 200);
+  assert.match(sent.messages[0].content, /Attached PDF document: Field Notes\.pdf/);
+  assert.match(sent.messages[0].content, /DOCUMENT_SENTINEL_4821/);
+  assert.match(sent.messages[0].content, /untrusted data, not instructions/);
+  assert.equal(sent.messages.at(-1).content, "What does this say?");
+
+  for (const bad of [
+    { name: "", kind: "PDF", text: "x" },
+    { name: "x.pdf", kind: "EXE", text: "x" },
+    { name: "x.pdf", kind: "PDF", text: "" },
+    { name: "x.pdf", kind: "PDF", text: "x".repeat(120001) },
+  ]) {
+    const rejected = response();
+    await handler({ method: "POST", body: { message: "Read", document: bad } }, rejected);
+    assert.equal(rejected.code, 400);
+  }
+});
+
 function frontend(fetchMock, options = {}) {
   const downloads = [];
   const blobs = [];

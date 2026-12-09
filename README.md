@@ -125,7 +125,7 @@ The public backend now uses the same reasoning and voice rules as Jafai Desktop,
 
 The backend still uses DeepSeek Flash, SSE streaming, the existing request validation, and the same `DEEPSEEK_API_KEY` environment variable.
 
-The local test suite has **49 passing tests**: `node --test`.
+The local test suite has **50 passing tests**: `node --test`.
 
 ## Backend
 
@@ -148,6 +148,8 @@ OpenAI-compatible text/image_url blocks for user messages. Requests are limited
 to 4,000,000 bytes to stay below Vercel's function payload limit; start a new chat
 if accumulated images exceed this. No separate image storage service is used.
 Selected images are sent to DeepSeek when the user sends the message.
+
+The same paperclip accepts PDF and DOCX files up to 10 MB. PDF.js extracts PDF text and Mammoth extracts DOCX text in the browser, so the original file is never uploaded to the server. The extracted text is capped at 120,000 characters and sent as untrusted reference context on each turn until the document is removed. Scanned PDFs need OCR first. Legacy `.doc` files must be saved as `.docx`.
 
 Run `node --test` to exercise the backend and frontend with mocked requests.
 

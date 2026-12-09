@@ -11,6 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="styles.css">
+    <script src="/vendor/mammoth.browser.min.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -89,8 +90,8 @@
 
         <div class="composer-dock">
           <form class="composer" id="chat-form">
-            <button class="attach-image" id="attach-image" type="button" aria-label="Attach image" title="Attach JPEG, PNG, GIF or WebP (maximum 1 MB)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9M6 15l8-8"/></svg></button>
-            <input id="image-file" type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+            <button class="attach-image" id="attach-image" type="button" aria-label="Attach image or document" title="Attach an image, PDF or DOCX (maximum 10 MB)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9M6 15l8-8"/></svg></button>
+            <input id="image-file" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
             <label class="sr-only" for="message-input">Message JAFAI</label>
             <textarea id="message-input" name="message" placeholder="Say what's on your mind..." rows="1" maxlength="10000" enterkeyhint="send" aria-describedby="keyboard-hint"></textarea>
             <button class="send-button" type="submit" aria-label="Send message" title="Send message" disabled>
@@ -100,6 +101,7 @@
             </button>
           </form>
           <div class="image-attachment" id="image-attachment" hidden><img id="image-preview" alt="Selected image"><span id="image-name"></span><button id="remove-image" type="button" aria-label="Remove attached image">&times;</button></div>
+          <div class="document-attachment" id="document-attachment" hidden><span class="document-kind" id="document-kind">DOC</span><span id="document-name"></span><button id="remove-document" type="button" aria-label="Remove attached document">&times;</button></div>
           <p class="image-status" id="image-status" role="status" hidden></p>
           <p class="storage-status" id="storage-status" role="status" hidden></p>
           <div class="composer-footer">

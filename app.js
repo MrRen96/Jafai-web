@@ -10,14 +10,79 @@ const imageAttachment = document.querySelector("#image-attachment");
 const imagePreview = document.querySelector("#image-preview");
 const imageName = document.querySelector("#image-name");
 const imageStatus = document.querySelector("#image-status");
+const documentAttachment = document.querySelector("#document-attachment");
+const documentName = document.querySelector("#document-name");
+const documentKind = document.querySelector("#document-kind");
 let pendingImage = null;
+let pendingDocument = null;
 let imageReadVersion = 0;
+let documentReadVersion = 0;
 let isReadingImage = false;
+let isReadingDocument = false;
 const MAX_IMAGE_BYTES = 1024 * 1024;
+const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+const MAX_DOCUMENT_CHARS = 120000;
 
 function validImage(data) {
   return typeof data === "string" && data.length <= 1400000
     && /^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data);
+}
+
+function cleanDocumentText(value) {
+  let text = String(value || "")
+    .replace(/\u0000/g, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (text.length > MAX_DOCUMENT_CHARS) {
+    const marker = `\n\n[Document truncated at ${MAX_DOCUMENT_CHARS.toLocaleString("en-NZ")} characters.]`;
+    text = `${text.slice(0, MAX_DOCUMENT_CHARS - marker.length)}${marker}`;
+  }
+  return text;
+}
+
+async function extractPdfText(file) {
+  const pdfjs = await import("./vendor/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", window.location.href).href;
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const pages = [];
+  try {
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const content = await page.getTextContent();
+      const pageText = content.items.map((item) => item.str || "").join(" ");
+      if (pageText.trim()) pages.push(pageText);
+    }
+  } finally {
+    await pdf.destroy().catch(() => {});
+  }
+  return pages.join("\n\n");
+}
+
+async function extractDocxText(file) {
+  if (!window.mammoth) throw new Error("The DOCX reader did not load. Refresh and try again.");
+  const result = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+  return result.value || "";
+}
+
+async function extractDocument(file) {
+  const name = String(file.name || "document");
+  const lower = name.toLowerCase();
+  if (lower.endsWith(".docx")) {
+    const text = cleanDocumentText(await extractDocxText(file));
+    if (!text) throw new Error("No readable text was found in that Word document.");
+    return { name, kind: "DOCX", text };
+  }
+  if (lower.endsWith(".pdf")) {
+    const text = cleanDocumentText(await extractPdfText(file));
+    if (!text) throw new Error("No selectable text was found. Scanned PDFs need OCR first.");
+    return { name, kind: "PDF", text };
+  }
+  if (lower.endsWith(".doc")) throw new Error("Legacy .doc files are not supported. Save it as .docx first.");
+  throw new Error("Attach an image, PDF or .docx document.");
 }
 
 function parsePatternProtocol(text) {
@@ -186,36 +251,71 @@ function clearImage() {
   imageStatus.hidden = true;
 }
 
+function clearDocument() {
+  documentReadVersion++;
+  isReadingDocument = false;
+  pendingDocument = null;
+  if (documentAttachment) documentAttachment.hidden = true;
+}
+
+function clearAttachments() {
+  clearImage();
+  clearDocument();
+}
+
 attachButton.addEventListener("click", () => { imageFile.value = ""; imageFile.click(); });
 document.querySelector("#remove-image").addEventListener("click", () => { clearImage(); updateComposer(); });
+document.querySelector("#remove-document")?.addEventListener("click", () => { clearDocument(); updateComposer(); input.focus(); });
 imageFile.addEventListener("change", async () => {
   const file = imageFile.files?.[0];
   if (!file || isSending) return;
-  clearImage();
-  const version = imageReadVersion;
+  const imageType = ["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type);
+  clearAttachments();
+  if (imageType) {
+    const version = imageReadVersion;
+    try {
+      if (!file.size || file.size > MAX_IMAGE_BYTES) throw new Error("Choose an image no larger than 1 MB.");
+      isReadingImage = true;
+      updateComposer();
+      const data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reader.onabort = () => reject(new Error("This image could not be read. Please select it again."));
+        reader.readAsDataURL(file);
+      });
+      if (version !== imageReadVersion) return;
+      if (!validImage(data)) throw new Error("This image could not be read. Please select it again.");
+      pendingImage = data;
+      imagePreview.src = data;
+      imageName.textContent = file.name;
+      imageAttachment.hidden = false;
+    } catch (error) {
+      if (version !== imageReadVersion) return;
+      imageStatus.textContent = error.message;
+      imageStatus.hidden = false;
+    } finally {
+      if (version === imageReadVersion) { isReadingImage = false; updateComposer(); }
+    }
+    return;
+  }
+
+  const version = documentReadVersion;
   try {
-    if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type)) throw new Error("Choose a JPEG, PNG, GIF or WebP image.");
-    if (!file.size || file.size > MAX_IMAGE_BYTES) throw new Error("Choose an image no larger than 1 MB.");
-    isReadingImage = true;
+    if (!file.size || file.size > MAX_DOCUMENT_BYTES) throw new Error("Choose a PDF or DOCX no larger than 10 MB.");
+    isReadingDocument = true;
     updateComposer();
-    const data = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reader.onabort = () => reject(new Error("This image could not be read. Please select it again."));
-      reader.readAsDataURL(file);
-    });
-    if (version !== imageReadVersion) return;
-    if (!validImage(data)) throw new Error("This image could not be read. Please select it again.");
-    pendingImage = data;
-    imagePreview.src = data;
-    imageName.textContent = file.name;
-    imageAttachment.hidden = false;
+    const extracted = await extractDocument(file);
+    if (version !== documentReadVersion) return;
+    pendingDocument = extracted;
+    if (documentKind) documentKind.textContent = extracted.kind;
+    if (documentName) documentName.textContent = extracted.name;
+    if (documentAttachment) documentAttachment.hidden = false;
   } catch (error) {
-    if (version !== imageReadVersion) return;
+    if (version !== documentReadVersion) return;
     imageStatus.textContent = error.message;
     imageStatus.hidden = false;
   } finally {
-    if (version === imageReadVersion) { isReadingImage = false; updateComposer(); }
+    if (version === documentReadVersion) { isReadingDocument = false; updateComposer(); }
   }
 });
 const dock = document.querySelector(".composer-dock");
@@ -281,7 +381,7 @@ function editMessage(entry) {
   stopResponse();
   const session = sessions.find((item) => item.id === activeSessionId);
   session.messages.splice(session.messages.indexOf(entry.data) + 1);
-  clearImage();
+  clearAttachments();
   input.value = entry.data.content;
   if (entry.data.image) {
     pendingImage = entry.data.image;
@@ -699,6 +799,7 @@ function renderConversation() {
   for (const message of session?.messages || []) {
     const body = appendMessage(message.role === "user" ? "You" : "JAFAI", message.content, message.timestamp, message);
     if (message.role === "user" && validImage(message.image)) appendImage(body, message.image);
+    if (message.role === "user" && message.document) appendDocument(body, message.document);
     if (["error", "interrupted"].includes(message.status)) body.classList.add("message-body--error");
   }
 }
@@ -719,7 +820,7 @@ function selectSession(id) {
   if (id !== null && !sessions.some((session) => session.id === id)) return;
   if (id !== activeSessionId) stopResponse();
   activeSessionId = id;
-  clearImage();
+  clearAttachments();
   input.value = "";
   renderHistory();
   // Selecting the currently streaming chat must not detach its live bubble.
@@ -735,7 +836,7 @@ function deleteSession(id) {
   if (wasActive) stopResponse();
   sessions = sessions.filter((session) => session.id !== id);
   if (wasActive) {
-    clearImage();
+    clearAttachments();
     activeSessionId = sessions[0]?.id || null;
     input.value = "";
     renderConversation();
@@ -766,8 +867,8 @@ function updateComposer() {
   }
   input.style.height = "auto";
   input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
-  sendButton.disabled = isSending || isReadingImage || (!input.value.trim() && !pendingImage);
-  attachButton.disabled = isSending || isReadingImage;
+  sendButton.disabled = isSending || isReadingImage || isReadingDocument || (!input.value.trim() && !pendingImage && !pendingDocument);
+  attachButton.disabled = isSending || isReadingImage || isReadingDocument;
   exportButton.disabled = isExporting || !sessions.some((session) => session.id === activeSessionId && session.messages.some((message) => message.content.trim()));
 }
 
@@ -777,6 +878,13 @@ function appendImage(body, image) {
   preview.src = image;
   preview.alt = "Attached image";
   body.append(preview);
+}
+
+function appendDocument(body, attachment) {
+  const note = document.createElement("p");
+  note.className = "message-context";
+  note.textContent = `${attachment.kind || "Document"}: ${attachment.name || "attached document"}`;
+  body.append(note);
 }
 
 function appendMessage(author, content, timestamp = new Date().toISOString(), data = null) {
@@ -860,7 +968,7 @@ async function readChatStream(response, onText) {
 }
 
 async function sendMessage(text, image, editedMessage = null) {
-  if (!text || text.length > 10000 || isReadingImage || isSending) return;
+  if (!text || text.length > 10000 || isReadingImage || isReadingDocument || isSending) return;
   if (editedMessage) {
     if (!latestUser(editedMessage)) return;
     stopResponse();
@@ -884,6 +992,7 @@ async function sendMessage(text, image, editedMessage = null) {
   session.timestamp = new Date().toISOString();
   const userMessage = { role: "user", content: text, timestamp: new Date().toISOString(), status: "complete" };
   if (image) userMessage.image = image;
+  if (pendingDocument) userMessage.document = { name: pendingDocument.name, kind: pendingDocument.kind };
   const assistantMessage = { role: "assistant", content: "", timestamp: new Date().toISOString(), status: "streaming" };
   session.messages.push(userMessage, assistantMessage);
   const request = { controller: new AbortController(), reply: assistantMessage };
@@ -892,6 +1001,7 @@ async function sendMessage(text, image, editedMessage = null) {
   const userBody = appendMessage("You", text, userMessage.timestamp, userMessage);
   exchangeStart = messages.lastElementChild;
   if (image) appendImage(userBody, image);
+  if (userMessage.document) appendDocument(userBody, userMessage.document);
   clearImage(); input.value = "";
   updateComposer();
   const replyBody = appendMessage("JAFAI", "", assistantMessage.timestamp, assistantMessage);
@@ -925,6 +1035,7 @@ async function sendMessage(text, image, editedMessage = null) {
     const payload = JSON.stringify({
       message: text,
       ...(image ? { image } : {}),
+      ...(pendingDocument ? { document: { name: pendingDocument.name, kind: pendingDocument.kind, text: pendingDocument.text } } : {}),
       history: session.messages.slice(0, -2)
         .filter((message) => message.status === "complete" && message.content.trim())
         .map((message) => ({ role: message.role, content: message.content, ...(message.image ? { image: message.image } : {}) })),
@@ -1008,7 +1119,7 @@ function updateMessageCopyState() {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const image = pendingImage;
-  const text = input.value.trim() || (image ? "Analyze this image structurally." : "");
+  const text = input.value.trim() || (image ? "Analyze this image structurally." : pendingDocument ? `Read ${pendingDocument.name} and summarize it.` : "");
   return sendMessage(text, image, editTarget);
 });
 

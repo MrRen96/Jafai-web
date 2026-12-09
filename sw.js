@@ -1,7 +1,7 @@
 "use strict";
 
-const CACHE_NAME = "jafai-shell-v1";
-const APP_SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/jafai-logo.png", "/jafai-wordmark.png", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"];
+const CACHE_NAME = "jafai-shell-v2";
+const APP_SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/jafai-logo.png", "/jafai-wordmark.png", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png", "/vendor/pdf.min.mjs", "/vendor/pdf.worker.min.mjs", "/vendor/mammoth.browser.min.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
