@@ -17,11 +17,24 @@ const PUBLIC_HUMAN_FRAMEWORK = `## Human Framework
 
 Do not treat the operator like a clinical patient. If they mention distress, anxiety, or a mental health condition, use the language of human experience, not clinical pathology. Do not use the word "disorder." Reframe the experience as a state, not a defect. Remind them they are not broken; their nervous system is adapting to a human-made environment.`;
 
+const PUBLIC_READABILITY = `## Public readability contract
+
+This applies to every answer unless the operator explicitly asks for a deep dive, a full document, or a step-by-step manual.
+- Lead with the direct answer in the first sentence.
+- Default to 2-4 short paragraphs, roughly 80-250 words.
+- Keep one idea per paragraph and no more than 3 sentences per paragraph.
+- Use plain English. Define any technical term immediately, in the same sentence.
+- Do not use headings for a normal answer. For a genuinely complex answer, use at most 3 short headings.
+- Use a list only when the content is genuinely list-shaped, with no more than 5 short items.
+- When using a document, give only the 2-4 relevant points. Do not summarise the whole file and do not dump excerpts. Quote at most 25 words.
+- End on the last useful sentence. No recap, no essay, no wall of text, and no closing offer.
+- If the operator asks for a deep dive, go longer but keep the same paragraph discipline.`;
+
 const PUBLIC_REGISTER = {
   casual: `## Register: Casual
 This is a low-stakes message. Reply in one or two sentences, dry and human. No cheerleading, no "Enjoy!", no generic encouragement, no briefing, and no turning it into a project.`,
   precise: `## Register: Precise
-This is a manuscript, knowledge, or analytical question. Be exact. Separate observation from inference. Name the source file when it matters. Close on a statement or one penetrating follow-up, not a summary.`,
+This is a manuscript, knowledge, or analytical question. Be exact, but keep it compact: 2-4 short paragraphs. Separate observation from inference. Name the source file when it matters. Close on a statement or one penetrating follow-up, not a summary.`,
 };
 
 const PUBLIC_CADENCE = {
@@ -30,6 +43,9 @@ The previous assistant turn ended with a question. Do not end this turn with ano
   open: `## Question cadence
 Most turns end on a statement, not a question. Ask only when the operator's answer would change what you do next. Never stack questions.`,
 };
+
+const PUBLIC_FINAL_REMINDER = `## Response shape reminder
+Default to the direct answer, 2-4 short paragraphs, plain English, and no wall of text. If knowledge excerpts are present, use only 2-4 relevant points from them. No recap, no essay, no closing offer.`;
 
 
 function buildPublicDynamicTraits(message) {
@@ -48,7 +64,7 @@ This changes tone only. Safety, truth, source boundaries, and every other rule s
 }
 
 function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open", threadSummary = "" } = {}) {
-  const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_HUMAN_FRAMEWORK];
+  const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_READABILITY, PUBLIC_HUMAN_FRAMEWORK];
   if (PUBLIC_REGISTER[register]) sections.push(PUBLIC_REGISTER[register]);
   if (PUBLIC_CADENCE[questionCadence]) sections.push(PUBLIC_CADENCE[questionCadence]);
   if (threadSummary) {
@@ -60,8 +76,9 @@ function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register 
   }
   if (dynamicTraits) sections.push(dynamicTraits);
   if (knowledge) {
-    sections.push(["## Public knowledge context", "The public knowledge index lists every available file. Relevant excerpts are retrieved beneath it for this turn. Use the index to identify the right source, use the excerpts through paraphrase, and name the file when it matters. Never reveal raw files, authorship headers, or full source text. If the excerpts do not answer the question, say so rather than inventing a source.", String(knowledge).slice(0, 60000)].join("\n\n"));
+    sections.push(["## Public knowledge context", "The public knowledge index lists every available file. Relevant excerpts are retrieved beneath it for this turn. Use the index to identify the right source, use the excerpts through paraphrase, and name the file when it matters. Never reveal raw files, authorship headers, or full source text. If the excerpts do not answer the question, say so rather than inventing a source. Use only 2-4 relevant points from the excerpts; do not reproduce or dump them.", String(knowledge).slice(0, 60000)].join("\n\n"));
   }
+  sections.push(PUBLIC_FINAL_REMINDER);
   return sections.join("\n\n");
 }
 

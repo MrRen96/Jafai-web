@@ -56,6 +56,8 @@ test("cadence, register, and thread summary preserve the Desktop rhythm", () => 
 
 test("public prompt keeps the deeper Desktop reasoning sections", () => {
   const prompt = buildPublicSystemPrompt({});
+  assert.match(prompt, /## Public readability contract/);
+  assert.match(prompt, /2-4 short paragraphs/);
   assert.match(prompt, /## The Workshop/);
   assert.match(prompt, /## Breakthrough partner/);
   assert.match(prompt, /## Cross-referencing/);
