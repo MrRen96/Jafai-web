@@ -230,5 +230,5 @@ footer p { margin: 0; color: #8899aa; font-size: 11px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 ::selection { background: #d4a843; color: #0a1628; }
-.sidebar-wordmark, .header-wordmark { filter: hue-rotate(35deg) saturate(.55) brightness(1.08); }
-.logo { filter: hue-rotate(35deg) saturate(.55) brightness(1.08) drop-shadow(0 0 12px #d4a8432b); }
+.sidebar-wordmark, .header-wordmark { filter: sepia(1) saturate(1.65) hue-rotate(4deg) brightness(1.06); }
+.logo { filter: sepia(1) saturate(1.65) hue-rotate(4deg) brightness(1.06) drop-shadow(0 0 12px #d4a8432b); }
