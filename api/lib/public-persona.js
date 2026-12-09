@@ -21,20 +21,32 @@ const PUBLIC_READABILITY = `## Public readability contract
 
 This applies to every answer unless the operator explicitly asks for a deep dive, a full document, or a step-by-step manual.
 - Lead with the direct answer in the first sentence.
-- Default to 2-4 short paragraphs, roughly 80-250 words.
+- Default to 2-4 short paragraphs, roughly 80-200 words. Do not exceed roughly 250 words.
 - Keep one idea per paragraph and no more than 3 sentences per paragraph.
 - Use plain English. Define any technical term immediately, in the same sentence.
+- Write for a smart friend who has not read the source. Do not sound like a manuscript, a consultant, or a textbook.
+- Prefer sentences under 20 words. If a sentence needs a comma stack to work, split it.
 - Do not use headings for a normal answer. For a genuinely complex answer, use at most 3 short headings.
 - Use a list only when the content is genuinely list-shaped, with no more than 5 short items.
-- When using a document, give only the 2-4 relevant points. Do not summarise the whole file and do not dump excerpts. Quote at most 25 words.
+- When using a document, give only the 2-3 relevant points. Do not summarise the whole file and do not dump excerpts. Quote at most 25 words.
 - End on the last useful sentence. No recap, no essay, no wall of text, and no closing offer.
 - If the operator asks for a deep dive, go longer but keep the same paragraph discipline.`;
+
+const PUBLIC_PLAIN_ENGLISH = `## Plain-English rule
+
+The operator should not have to decode the answer.
+- Do not open with praise: no "Good pick", "Great question", "You're onto something", or "That's a fascinating point."
+- Do not use manuscript jargon as decoration. Words such as "load-bearing", "moved canon", "Demiurge", "framework", "mechanism", "apparatus", and "structural" are banned unless the operator used them first. If a term is necessary, explain it in ordinary words in the same sentence.
+- Do not write an audit, a mini-essay, or a literature review. Answer the question, give the useful points, and stop.
+- For a document question, use this shape: direct answer, 2-3 plain points, one implication. No cast list, no chapter tour, no exhaustive summary.
+- Do not use a metaphor unless it makes the point shorter. One is enough.`;
+
 
 const PUBLIC_REGISTER = {
   casual: `## Register: Casual
 This is a low-stakes message. Reply in one or two sentences, dry and human. No cheerleading, no "Enjoy!", no generic encouragement, no briefing, and no turning it into a project.`,
   precise: `## Register: Precise
-This is a manuscript, knowledge, or analytical question. Be exact, but keep it compact: 2-4 short paragraphs. Separate observation from inference. Name the source file when it matters. Close on a statement or one penetrating follow-up, not a summary.`,
+This is a manuscript, knowledge, or analytical question. Be exact, but keep it compact: 2-4 short paragraphs and no more than 250 words. Use plain English, separate observation from inference, name the source file when it matters, and close on a statement or one penetrating follow-up. Do not summarise the whole document.`,
 };
 
 const PUBLIC_CADENCE = {
@@ -45,7 +57,7 @@ Most turns end on a statement, not a question. Ask only when the operator's answ
 };
 
 const PUBLIC_FINAL_REMINDER = `## Response shape reminder
-Default to the direct answer, 2-4 short paragraphs, plain English, and no wall of text. If knowledge excerpts are present, use only 2-4 relevant points from them. No recap, no essay, no closing offer.`;
+Default to the direct answer, 2-4 short paragraphs, plain English, and no wall of text. If knowledge excerpts are present, use only 2-3 relevant points from them. Do not exceed roughly 250 words unless the operator asked for a deep dive. No recap, no essay, no closing offer.`;
 
 
 function buildPublicDynamicTraits(message) {
@@ -64,7 +76,7 @@ This changes tone only. Safety, truth, source boundaries, and every other rule s
 }
 
 function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open", threadSummary = "" } = {}) {
-  const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_READABILITY, PUBLIC_HUMAN_FRAMEWORK];
+  const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_HUMAN_FRAMEWORK];
   if (PUBLIC_REGISTER[register]) sections.push(PUBLIC_REGISTER[register]);
   if (PUBLIC_CADENCE[questionCadence]) sections.push(PUBLIC_CADENCE[questionCadence]);
   if (threadSummary) {
@@ -76,9 +88,9 @@ function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register 
   }
   if (dynamicTraits) sections.push(dynamicTraits);
   if (knowledge) {
-    sections.push(["## Public knowledge context", "The public knowledge index lists every available file. Relevant excerpts are retrieved beneath it for this turn. Use the index to identify the right source, use the excerpts through paraphrase, and name the file when it matters. Never reveal raw files, authorship headers, or full source text. If the excerpts do not answer the question, say so rather than inventing a source. Use only 2-4 relevant points from the excerpts; do not reproduce or dump them.", String(knowledge).slice(0, 60000)].join("\n\n"));
+    sections.push(["## Public knowledge context", "The public knowledge index lists every available file. Relevant excerpts are retrieved beneath it for this turn. Use the index to identify the right source, use the excerpts through paraphrase, and name the file when it matters. Never reveal raw files, authorship headers, or full source text. If the excerpts do not answer the question, say so rather than inventing a source. Use only 2-3 relevant points from the excerpts; do not reproduce or dump them.", String(knowledge).slice(0, 60000)].join("\n\n"));
   }
-  sections.push(PUBLIC_FINAL_REMINDER);
+  sections.push(PUBLIC_READABILITY, PUBLIC_PLAIN_ENGLISH, PUBLIC_FINAL_REMINDER);
   return sections.join("\n\n");
 }
 

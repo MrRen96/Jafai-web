@@ -196,6 +196,7 @@ module.exports = async function handler(req, res) {
         model: "deepseek-flash",
         messages: modelMessages,
         stream: true,
+        max_tokens: pattern ? 1800 : pdfMode ? 2400 : 550,
       }),
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25000)]),
     });
