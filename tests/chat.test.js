@@ -333,6 +333,28 @@ test("attached document text is passed as untrusted context and invalid document
   }
 });
 
+test("ten-example requests force an explicit numbered example format", async (t) => {
+  const originalKey = process.env.DEEPSEEK_API_KEY;
+  t.after(() => {
+    if (originalKey === undefined) delete process.env.DEEPSEEK_API_KEY;
+    else process.env.DEEPSEEK_API_KEY = originalKey;
+  });
+  process.env.DEEPSEEK_API_KEY = "test-secret";
+  t.mock.method(fs.promises, "readdir", async () => []);
+  t.mock.method(console, "log", () => {});
+  let sent;
+  t.mock.method(global, "fetch", async (_url, options) => {
+    sent = JSON.parse(options.body);
+    return sseResponse("1. Example\n2. Example");
+  });
+  const res = response();
+  await handler({ method: "POST", body: { message: "Give me 10 examples in plain English" } }, res);
+  assert.equal(res.code, 200);
+  assert.match(sent.messages[0].content, /## Requested examples/);
+  assert.match(sent.messages[0].content, /exactly 10 numbered examples/);
+  assert.equal(sent.max_tokens, 1100);
+});
+
 function frontend(fetchMock, options = {}) {
   const downloads = [];
   const blobs = [];

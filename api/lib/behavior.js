@@ -20,4 +20,15 @@ function chooseRegister(message, history = [], knowledge = "") {
   return "default";
 }
 
-module.exports = { questionCadenceFor, chooseRegister };
+function requestedExampleCount(message) {
+  const text = String(message || "").replace(/\s+/g, " ").trim();
+  if (!/\bexamples?\b/i.test(text)) return 0;
+  if (/\bfor example\b/i.test(text) && !/\b(?:give|show|list|provide|need|want|give me|explain with)\b/i.test(text)) return 0;
+  const numbered = /\b(\d{1,2})\s+(?:examples?|ways?|cases?|instances?)\b/i.exec(text);
+  if (numbered) return Math.max(1, Math.min(10, Number(numbered[1]) || 1));
+  if (/\b(?:an?|one)\s+example\b/i.test(text)) return 1;
+  if (/\bexamples\b/i.test(text)) return 10;
+  return 0;
+}
+
+module.exports = { questionCadenceFor, chooseRegister, requestedExampleCount };

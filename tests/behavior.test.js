@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const { buildPublicSystemPrompt } = require("../api/lib/public-persona");
-const { questionCadenceFor, chooseRegister } = require("../api/lib/behavior");
+const { questionCadenceFor, chooseRegister, requestedExampleCount } = require("../api/lib/behavior");
 const { buildThreadSummary } = require("../api/lib/thread-summary");
 const { parsePatternProtocol, formatPatternTranscript } = require("../api/lib/pattern");
 const { isPdfRequest, isAnswerHandoff, isClarificationRequest } = require("../api/lib/intent");
@@ -46,6 +46,8 @@ test("cadence, register, and thread summary preserve the Desktop rhythm", () => 
   assert.equal(questionCadenceFor([{ role: "assistant", content: "That is the shape of it." }]), "open");
   assert.equal(chooseRegister("Hello", [], ""), "casual");
   assert.equal(chooseRegister("What does the manuscript say about the pattern?", [], ""), "precise");
+  assert.equal(requestedExampleCount("Give me 10 examples in plain English"), 10);
+  assert.equal(requestedExampleCount("Give me an example"), 1);
   const summary = buildThreadSummary([
     { role: "user", content: "We need a plan?" },
     { role: "assistant", content: "We agreed to keep the local model." },
@@ -55,9 +57,11 @@ test("cadence, register, and thread summary preserve the Desktop rhythm", () => 
 });
 
 test("public prompt keeps the deeper Desktop reasoning sections", () => {
-  const prompt = buildPublicSystemPrompt({});
+  const prompt = buildPublicSystemPrompt({ exampleCount: 10 });
   assert.match(prompt, /## Public readability contract/);
   assert.match(prompt, /2-4 short paragraphs/);
+  assert.match(prompt, /## Requested examples/);
+  assert.match(prompt, /exactly 10 numbered examples/);
   assert.match(prompt, /## The Workshop/);
   assert.match(prompt, /## Breakthrough partner/);
   assert.match(prompt, /## Cross-referencing/);

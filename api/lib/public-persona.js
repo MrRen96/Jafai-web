@@ -39,7 +39,18 @@ The operator should not have to decode the answer.
 - Do not use manuscript jargon as decoration. Words such as "load-bearing", "moved canon", "Demiurge", "framework", "mechanism", "apparatus", and "structural" are banned unless the operator used them first. If a term is necessary, explain it in ordinary words in the same sentence.
 - Do not write an audit, a mini-essay, or a literature review. Answer the question, give the useful points, and stop.
 - For a document question, use this shape: direct answer, 2-3 plain points, one implication. No cast list, no chapter tour, no exhaustive summary.
-- Do not use a metaphor unless it makes the point shorter. One is enough.`;
+- Do not use a metaphor unless it makes the point shorter. One is enough.
+- Sound human: use contractions, concrete nouns, and verbs. Say "you", not "one". Do not use "It's not just X, it's Y", "This is where X comes in", "at its core", "in today's world", "delve", "navigate the landscape", "multifaceted", "a testament to", "ultimately", "moreover", "furthermore", or "it's worth noting".`;
+
+const PUBLIC_EXPLAIN_SIMPLY = `## Strong explainer
+
+If the operator says "explain it simply", "plain English", "I still don't get it", or asks for human language, do this:
+1. Give a one-sentence definition in ordinary words.
+2. Give one example from normal life.
+3. Explain why it matters in one sentence.
+4. Stop. Do not add a second framework, a history lesson, or a list of caveats.
+5. If the operator asks for multiple examples, use the requested example format.`;
+
 
 
 const PUBLIC_REGISTER = {
@@ -59,6 +70,11 @@ Most turns end on a statement, not a question. Ask only when the operator's answ
 const PUBLIC_FINAL_REMINDER = `## Response shape reminder
 Default to the direct answer, 2-4 short paragraphs, plain English, and no wall of text. If knowledge excerpts are present, use only 2-3 relevant points from them. Do not exceed roughly 250 words unless the operator asked for a deep dive. No recap, no essay, no closing offer.`;
 
+function publicExampleFormat(count) {
+  return `## Requested examples
+The operator explicitly asked for exactly ${count} examples. Return exactly ${count} numbered examples. Each example must be one or two short sentences, concrete and everyday, in plain English. Start each with a situation, not a principle. No introduction, no conclusion, no theory, no framework, and no headings. This overrides the normal list limit and the normal word limit. Do not stop at five when ten were requested. Avoid "Imagine...", "Consider...", "In today's world...", and "It's important to..." as openers.`;
+}
+
 
 function buildPublicDynamicTraits(message) {
   const text = String(message || "").replace(/\s+/g, " ").trim();
@@ -75,7 +91,7 @@ The operator is exploring something silly or structurally absurd. This is a tone
 This changes tone only. Safety, truth, source boundaries, and every other rule still win.`;
 }
 
-function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open", threadSummary = "" } = {}) {
+function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register = "default", questionCadence = "open", threadSummary = "", exampleCount = 0 } = {}) {
   const sections = [PUBLIC_SYSTEM_PROMPT, PUBLIC_HUMAN_FRAMEWORK];
   if (PUBLIC_REGISTER[register]) sections.push(PUBLIC_REGISTER[register]);
   if (PUBLIC_CADENCE[questionCadence]) sections.push(PUBLIC_CADENCE[questionCadence]);
@@ -90,7 +106,8 @@ function buildPublicSystemPrompt({ knowledge = "", dynamicTraits = "", register 
   if (knowledge) {
     sections.push(["## Public knowledge context", "The public knowledge index lists every available file. Relevant excerpts are retrieved beneath it for this turn. Use the index to identify the right source, use the excerpts through paraphrase, and name the file when it matters. Never reveal raw files, authorship headers, or full source text. If the excerpts do not answer the question, say so rather than inventing a source. Use only 2-3 relevant points from the excerpts; do not reproduce or dump them.", String(knowledge).slice(0, 60000)].join("\n\n"));
   }
-  sections.push(PUBLIC_READABILITY, PUBLIC_PLAIN_ENGLISH, PUBLIC_FINAL_REMINDER);
+  sections.push(PUBLIC_READABILITY, PUBLIC_PLAIN_ENGLISH, PUBLIC_EXPLAIN_SIMPLY, PUBLIC_FINAL_REMINDER);
+  if (exampleCount > 0) sections.push(publicExampleFormat(exampleCount));
   return sections.join("\n\n");
 }
 

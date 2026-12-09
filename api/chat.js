@@ -5,7 +5,7 @@ const { pipeline } = require("node:stream/promises");
 
 const { buildPublicSystemPrompt, buildPublicDynamicTraits } = require("./lib/public-persona");
 const { buildKnowledgeContext } = require("./lib/knowledge");
-const { questionCadenceFor, chooseRegister } = require("./lib/behavior");
+const { questionCadenceFor, chooseRegister, requestedExampleCount } = require("./lib/behavior");
 const { buildThreadSummary } = require("./lib/thread-summary");
 const {
   inferIntent,
@@ -26,13 +26,14 @@ const {
   buildPatternProtocolPrompt,
 } = require("./lib/pattern");
 
-async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open", threadSummary = "" } = {}) {
+async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open", threadSummary = "", exampleCount = 0 } = {}) {
   return buildPublicSystemPrompt({
     knowledge,
     dynamicTraits: buildPublicDynamicTraits(message),
     register,
     questionCadence,
     threadSummary,
+    exampleCount,
   });
 }
 
@@ -125,6 +126,7 @@ module.exports = async function handler(req, res) {
     const intent = inferIntent(message);
     const pattern = parsePatternProtocol(message);
     const pdfMode = !pattern && isPdfRequest(message);
+    let exampleCount = 0;
     const turnHandoff = !pattern && !pdfMode && (isAnswerHandoff(message) || isStoryHandoff(message));
     const clarification = !pattern && !pdfMode && !turnHandoff && isClarificationRequest(message);
 
@@ -144,6 +146,7 @@ module.exports = async function handler(req, res) {
     } else {
       const knowledge = await buildKnowledgeContext(message, history);
       const questionCadence = pdfMode || clarification ? "rest" : turnHandoff ? "open" : questionCadenceFor(history);
+      exampleCount = pattern || pdfMode ? 0 : requestedExampleCount(message);
       const summarized = history.length > 24 ? history.slice(0, -12) : [];
       const threadSummary = summarized.length ? buildThreadSummary(summarized) : "";
       const recentHistory = summarized.length ? history.slice(-12) : history;
@@ -151,6 +154,7 @@ module.exports = async function handler(req, res) {
         register: chooseRegister(message, history, knowledge),
         questionCadence,
         threadSummary,
+        exampleCount,
       });
       if (document) {
         systemPrompt = appendInstruction(systemPrompt, [
@@ -196,7 +200,7 @@ module.exports = async function handler(req, res) {
         model: "deepseek-flash",
         messages: modelMessages,
         stream: true,
-        max_tokens: pattern ? 1800 : pdfMode ? 2400 : 550,
+        max_tokens: pattern ? 1800 : pdfMode ? 2400 : exampleCount > 0 ? 1100 : 550,
       }),
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(25000)]),
     });
