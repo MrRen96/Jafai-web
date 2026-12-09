@@ -119,13 +119,15 @@ The public backend now uses the same reasoning and voice rules as Jafai Desktop,
 - The Desktop safety, voice, formatting, co-thinking, source-boundary, turn-taking, clarification, assessment, and Pattern Protocol rules are applied.
 - The Desktop private name, local model, local vault, Agent Mode, tools, file access, screenshots, and source-code controls are not claimed by the public app.
 - The public `knowledge/` files remain the only knowledge base. Private Desktop vault material is not copied.
+- The public prompt keeps the deeper Desktop reasoning sections: Workshop, Breakthrough partner, Cross-referencing, Human reasoning, and the source boundary.
+- The backend applies Desktop-style question cadence, casual/precise registers, and a deterministic rolling thread summary.
 - `Pattern Protocol` uses the last N messages and sends a transcript-only prompt. It does not send the raw command.
 - A PDF request produces Clean Markdown and opens the browser print dialog. The browser handles Save as PDF; Vercel does not write a file.
 - The UI stays the existing one-chat surface. PDF and Pattern Protocol are commands, not new cards or buttons.
 
 The backend still uses DeepSeek Flash, SSE streaming, the existing request validation, and the same `DEEPSEEK_API_KEY` environment variable.
 
-The local test suite has **50 passing tests**: `node --test`.
+The local test suite has **52 passing tests**: `node --test`.
 
 ## Backend
 

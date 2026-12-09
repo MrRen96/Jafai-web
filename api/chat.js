@@ -6,6 +6,7 @@ const { pipeline } = require("node:stream/promises");
 const { buildPublicSystemPrompt, buildPublicDynamicTraits } = require("./lib/public-persona");
 const { buildKnowledgeContext } = require("./lib/knowledge");
 const { questionCadenceFor, chooseRegister } = require("./lib/behavior");
+const { buildThreadSummary } = require("./lib/thread-summary");
 const {
   inferIntent,
   isPdfRequest,
@@ -25,12 +26,13 @@ const {
   buildPatternProtocolPrompt,
 } = require("./lib/pattern");
 
-async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open" } = {}) {
+async function buildSystemPrompt(message = "", knowledge = "", { register = "default", questionCadence = "open", threadSummary = "" } = {}) {
   return buildPublicSystemPrompt({
     knowledge,
     dynamicTraits: buildPublicDynamicTraits(message),
     register,
     questionCadence,
+    threadSummary,
   });
 }
 
@@ -142,9 +144,13 @@ module.exports = async function handler(req, res) {
     } else {
       const knowledge = await buildKnowledgeContext(message, history);
       const questionCadence = pdfMode || clarification ? "rest" : turnHandoff ? "open" : questionCadenceFor(history);
+      const summarized = history.length > 24 ? history.slice(0, -12) : [];
+      const threadSummary = summarized.length ? buildThreadSummary(summarized) : "";
+      const recentHistory = summarized.length ? history.slice(-12) : history;
       systemPrompt = await buildSystemPrompt(message, knowledge, {
         register: chooseRegister(message, history, knowledge),
         questionCadence,
+        threadSummary,
       });
       if (document) {
         systemPrompt = appendInstruction(systemPrompt, [
@@ -175,7 +181,7 @@ module.exports = async function handler(req, res) {
       if (pdfMode) res.setHeader("X-Jafai-Print", "pdf");
       modelMessages = [
         { role: "system", content: systemPrompt },
-        ...history.map((item) => ({ role: item.role, content: messageContent(item.content, item.image) })),
+        ...recentHistory.map((item) => ({ role: item.role, content: messageContent(item.content, item.image) })),
         { role: "user", content: messageContent(message.trim(), body.image) },
       ];
     }

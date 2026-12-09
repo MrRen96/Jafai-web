@@ -4,6 +4,8 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const { buildPublicSystemPrompt } = require("../api/lib/public-persona");
+const { questionCadenceFor, chooseRegister } = require("../api/lib/behavior");
+const { buildThreadSummary } = require("../api/lib/thread-summary");
 const { parsePatternProtocol, formatPatternTranscript } = require("../api/lib/pattern");
 const { isPdfRequest, isAnswerHandoff, isClarificationRequest } = require("../api/lib/intent");
 
@@ -37,4 +39,25 @@ test("intent routing recognizes PDF, handoff, and clarification", () => {
   assert.equal(isPdfRequest("What is a PDF?"), false);
   assert.equal(isAnswerHandoff("I have an answer"), true);
   assert.equal(isClarificationRequest("I still don't get it"), true);
+});
+
+test("cadence, register, and thread summary preserve the Desktop rhythm", () => {
+  assert.equal(questionCadenceFor([{ role: "assistant", content: "Where does that leave us?" }]), "rest");
+  assert.equal(questionCadenceFor([{ role: "assistant", content: "That is the shape of it." }]), "open");
+  assert.equal(chooseRegister("Hello", [], ""), "casual");
+  assert.equal(chooseRegister("What does the manuscript say about the pattern?", [], ""), "precise");
+  const summary = buildThreadSummary([
+    { role: "user", content: "We need a plan?" },
+    { role: "assistant", content: "We agreed to keep the local model." },
+  ]);
+  assert.match(summary, /Earlier thread summary/);
+  assert.match(summary, /Decisions:/);
+});
+
+test("public prompt keeps the deeper Desktop reasoning sections", () => {
+  const prompt = buildPublicSystemPrompt({});
+  assert.match(prompt, /## The Workshop/);
+  assert.match(prompt, /## Breakthrough partner/);
+  assert.match(prompt, /## Cross-referencing/);
+  assert.match(prompt, /## Human reasoning/);
 });
