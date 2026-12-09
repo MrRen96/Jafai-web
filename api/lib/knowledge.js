@@ -90,8 +90,9 @@ function scoreChunk(chunk, terms) {
   const title = chunk.title.toLowerCase();
   let score = 0;
   for (const term of terms) {
+    const titleMatch = title.includes(term);
     const hits = text.split(term).length - 1;
-    if (hits > 0) score += Math.min(8, hits) + (title.includes(term) ? 5 : 0);
+    if (titleMatch || hits > 0) score += (titleMatch ? 6 : 0) + Math.min(8, hits);
   }
   return score;
 }
